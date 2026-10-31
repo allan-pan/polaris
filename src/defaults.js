@@ -1,4 +1,4 @@
-window.nightTabDefaults = {
+window.polarisDefaults = {
   "state": {
     "layout": {
       "area": {

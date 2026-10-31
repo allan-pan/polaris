@@ -3,7 +3,7 @@ const state = {};
 state.current = {};
 
 // default settings are read from defaults.js (loaded by index.html before this script)
-state.default = window.nightTabDefaults.state;
+state.default = window.polarisDefaults.state;
 
 // the possible values of each setting that is applied as a CSS class on the html element
 state.option = {

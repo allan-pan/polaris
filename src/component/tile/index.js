@@ -25,7 +25,7 @@ tile.element = {
 };
 
 // default tiles come from the editable defaults.js
-tile.all = JSON.parse(JSON.stringify(window.nightTabDefaults.tile));
+tile.all = JSON.parse(JSON.stringify(window.polarisDefaults.tile));
 
 tile.area = {
   render: () => {

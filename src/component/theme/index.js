@@ -182,32 +182,11 @@ theme.background.area = {
   }
 };
 
-theme.background.image = {
-  render: () => {
-
-    const html = document.querySelector('html');
-
-    if (isValidString(state.get.current().theme.background.image.url)) {
-
-      const allUrls = trimString(state.get.current().theme.background.image.url).split(/\s+/).filter((item) => { return item != ''; });
-
-      html.style.setProperty('--theme-background-image', 'url("' + allUrls[Math.floor(Math.random() * allUrls.length)] + '")');
-
-    } else {
-
-      html.style.removeProperty('--theme-background-image');
-
-    };
-
-  }
-};
-
 theme.init = () => {
   theme.color.render();
   theme.font.display.load();
   theme.font.ui.load();
   theme.background.area.render();
-  theme.background.image.render();
   const tileAccent = state.get.current().theme.accent.rgb;
   const html = document.querySelector('html');
   html.style.setProperty('--tile-accent-rgb-r', tileAccent.r);
@@ -224,14 +203,6 @@ theme.init = () => {
     'theme.background.color.rgb.r',
     'theme.background.color.rgb.g',
     'theme.background.color.rgb.b',
-    'theme.background.image.blur',
-    'theme.background.image.grayscale',
-    'theme.background.image.scale',
-    'theme.background.image.accent',
-    'theme.background.image.opacity',
-    'theme.background.image.vignette.opacity',
-    'theme.background.image.vignette.start',
-    'theme.background.image.vignette.end',
     'theme.radius',
     'theme.shadow',
     'theme.shade.opacity',

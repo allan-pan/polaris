@@ -91,32 +91,35 @@ theme.color = {
   render: () => {
 
     const html = document.querySelector('html');
+    // catppuccin
+    const palette = [
+      { r: 17, g: 17, b: 27 },
+      { r: 24, g: 24, b: 37 },
+      { r: 30, g: 30, b: 46 },
+      { r: 49, g: 50, b: 68 },
+      { r: 69, g: 71, b: 90 },
+      { r: 88, g: 91, b: 112 },
+      { r: 108, g: 112, b: 134 },
+      { r: 127, g: 132, b: 156 },
+      { r: 147, g: 153, b: 178 },
+      { r: 166, g: 173, b: 200 },
+      { r: 186, g: 194, b: 222 },
+      { r: 205, g: 214, b: 244 },
+      { r: 116, g: 199, b: 236 },
+      { r: 116, g: 199, b: 236 }
+    ];
 
-    const head = document.querySelector('head');
+    palette.forEach((rgb, i) => {
+      const hsl = convertColor.rgb.hsl(rgb);
 
-    let shades = (state.get.current().theme.color.contrast.end - state.get.current().theme.color.contrast.start) / (state.get.current().theme.color.shades - 1);
-
-    for (var type in state.get.current().theme.color.range) {
-
-      for (var i = 0; i < state.get.current().theme.color.shades; i++) {
-
-        let hsl = JSON.parse(JSON.stringify(state.get.current().theme.color.range[type]));
-
-        hsl.l = Math.round((shades * i) + state.get.current().theme.color.contrast.start);
-
-        let rgb = convertColor.hsl.rgb(hsl);
-
-        for (var key in rgb) {
-          html.style.setProperty(`--theme-${type}-${i + 1}-${key}`, rgb[key]);
-        };
-
-        for (var key in hsl) {
-          html.style.setProperty(`--theme-${type}-${i + 1}-${key}`, hsl[key]);
-        };
-
+      for (var key in rgb) {
+        html.style.setProperty(`--theme-primary-${i + 1}-${key}`, rgb[key]);
       };
 
-    };
+      for (var key in hsl) {
+        html.style.setProperty(`--theme-primary-${i + 1}-${key}`, hsl[key]);
+      };
+    });
 
     for (let i = 1; i <= state.get.current().theme.color.shades; i++) {
       html.style.setProperty(`--theme-primary-${i}`, `var(--theme-primary-${i}-h), calc(var(--theme-primary-${i}-s) * 1%), calc(var(--theme-primary-${i}-l) * 1%)`);
@@ -134,7 +137,6 @@ theme.background = {
       theme: node('div|class:theme-background-type theme-background-type-theme'),
       accent: node('div|class:theme-background-type theme-background-type-accent'),
       color: node('div|class:theme-background-type theme-background-type-color'),
-      gradient: node('div|class:theme-background-type theme-background-type-gradient'),
       image: {
         imageElement: node('div|class:theme-background-type theme-background-type-image'),
         wrap: node('div|class:theme-background-type-image-wrap'),
@@ -222,22 +224,10 @@ theme.init = () => {
     'theme.background.image.vignette.opacity',
     'theme.background.image.vignette.start',
     'theme.background.image.vignette.end',
-    'theme.background.gradient.angle',
-    'theme.background.gradient.start.rgb.r',
-    'theme.background.gradient.start.rgb.g',
-    'theme.background.gradient.start.rgb.b',
-    'theme.background.gradient.end.rgb.r',
-    'theme.background.gradient.end.rgb.g',
-    'theme.background.gradient.end.rgb.b',
     'theme.radius',
     'theme.shadow',
     'theme.shade.opacity',
     'theme.shade.blur',
-    'theme.layout.color.rgb.r',
-    'theme.layout.color.rgb.g',
-    'theme.layout.color.rgb.b',
-    'theme.layout.color.opacity',
-    'theme.layout.color.blur',
     'theme.layout.divider.size',
     'theme.header.color.rgb.r',
     'theme.header.color.rgb.g',
@@ -257,7 +247,6 @@ theme.init = () => {
   applyCSSClass([
     'theme.style',
     'theme.background.type',
-    'theme.layout.color.by',
     'theme.header.color.by',
     'theme.bookmark.color.by'
   ]);

@@ -211,46 +211,6 @@ export const ToolbarControl = function() {
 
           break;
 
-        case 'gradient':
-
-          {
-
-              let angle = state.get.current().theme.background.gradient.angle;
-
-              switch (state.get.current().toolbar.position) {
-
-                case 'top-left':
-                case 'top-right':
-                  if (angle < 90) {
-                    add(state.get.current().theme.background.gradient.end.rgb);
-                  } else if (angle >= 90 && angle < 180) {
-                    add(state.get.current().theme.background.gradient.start.rgb);
-                  } else if (angle >= 180 && angle < 270) {
-                    add(state.get.current().theme.background.gradient.start.rgb);
-                  } else if (angle >= 270) {
-                    add(state.get.current().theme.background.gradient.end.rgb);
-                  };
-                  break;
-
-                case 'bottom-right':
-                case 'bottom-left':
-                  if (angle < 90) {
-                    add(state.get.current().theme.background.gradient.start.rgb);
-                  } else if (angle >= 90 && angle < 180) {
-                    add(state.get.current().theme.background.gradient.end.rgb);
-                  } else if (angle >= 180 && angle < 270) {
-                    add(state.get.current().theme.background.gradient.end.rgb);
-                  } else if (angle >= 270) {
-                    add(state.get.current().theme.background.gradient.start.rgb);
-                  };
-                  break;
-
-              };
-
-          };
-
-          break;
-
       };
 
       this.control.button.accent.inputButtonStyle.update(['dot', 'link']);

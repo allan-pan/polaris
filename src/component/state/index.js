@@ -27,10 +27,9 @@ state.option = {
   },
   theme: {
     style: ['dark', 'light', 'system'],
-    layout: { color: { by: ['theme', 'custom'] } },
     header: { color: { by: ['theme', 'custom'] } },
     bookmark: { color: { by: ['theme', 'custom'] } },
-    background: { type: ['theme', 'accent', 'color', 'gradient', 'image'] }
+    background: { type: ['theme', 'accent', 'color', 'image'] }
   }
 };
 

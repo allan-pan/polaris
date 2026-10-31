@@ -1,12 +1,10 @@
 import { state } from '../../state';
-import { theme } from '../../theme';
 import { toolbar } from '../../toolbar';
 
 import * as form from '../../form';
 
 import { Collapse } from '../../collapse';
 
-import { Control_helperText } from '../../control/helperText';
 import { Control_radio } from '../../control/radio';
 import { Control_hex } from '../../control/hex';
 
@@ -17,73 +15,8 @@ import { applyCSSClass } from '../../../utility/applyCSSClass';
 const themeSetting = {};
 
 themeSetting.control = {
-  colour: {},
   accent: {},
-  background: {},
-  layout: { color: {} }
-};
-
-// Colour: the primary colour sets the text and shades used across the page
-themeSetting.colour = (parent) => {
-
-  const shade = () => {
-
-    const formSticky = form.sticky();
-
-    const formGroup = form.group({
-      block: true,
-      border: true
-    });
-
-    const shadeCount = state.get.current().theme.color.shades;
-
-    for (var i = 1; i <= shadeCount; i++) {
-      let count = i;
-
-      if (count < 10) {
-        count = '0' + count;
-      };
-
-      formGroup.appendChild(
-        node('div|class:form-group-text form-group-text-borderless', [
-          node('div|class:theme-color-box theme-color-shade-' + count + '')
-        ])
-      );
-    };
-
-    formSticky.appendChild(formGroup);
-
-    return formSticky;
-  };
-
-  themeSetting.control.colour.primary = new Control_hex({
-    object: state.get.current(),
-    path: 'theme.color.range.primary',
-    mode: 'primary',
-    id: 'theme-color-primary',
-    labelText: 'Primary colour',
-    defaultValue: state.get.default().theme.color.range.primary,
-    action: () => {
-      theme.color.render();
-    }
-  });
-
-  themeSetting.control.colour.helper = new Control_helperText({
-    text: [
-      'Backgrounds, Bookmarks and Modals use shades from the left.',
-      'Text and form elements use shades from the right.'
-    ]
-  });
-
-  parent.appendChild(
-    node('div', [
-      shade(),
-      themeSetting.control.colour.helper.wrap(),
-      node('hr'),
-      themeSetting.control.colour.primary.wrap()
-    ])
-  );
-
+  background: {}
 };
 
 // Accent: the highlight colour used for buttons, links and the toolbar
@@ -122,8 +55,7 @@ themeSetting.background = (parent) => {
     radioGroup: [
       { id: 'theme-background-type-theme', labelText: 'Background by Theme', description: 'Use the Background colour defined by the Theme.', value: 'theme' },
       { id: 'theme-background-type-accent', labelText: 'Background by Accent', description: 'Use the Accent colour for the Background.', value: 'accent' },
-      { id: 'theme-background-type-color', labelText: 'Custom colour', value: 'color' },
-      { id: 'theme-background-type-gradient', labelText: 'Gradient', value: 'gradient' }
+      { id: 'theme-background-type-color', labelText: 'Custom colour', value: 'color' }
     ],
     groupName: 'theme-background-type',
     path: 'theme.background.type',
@@ -150,46 +82,8 @@ themeSetting.background = (parent) => {
     }
   });
 
-  themeSetting.control.background.gradient = {
-    start: new Control_hex({
-      object: state.get.current(),
-      path: 'theme.background.gradient.start',
-      id: 'theme-background-gradient-start',
-      labelText: 'Background gradient start',
-      defaultValue: state.get.default().theme.background.gradient.start.rgb,
-      action: () => {
-        applyCSSVar([
-          'theme.background.gradient.start.rgb.r',
-          'theme.background.gradient.start.rgb.g',
-          'theme.background.gradient.start.rgb.b'
-        ]);
-        toolbar.current.update.style();
-      }
-    }),
-    end: new Control_hex({
-      object: state.get.current(),
-      path: 'theme.background.gradient.end',
-      id: 'theme-background-gradient-end',
-      labelText: 'Background gradient end',
-      defaultValue: state.get.default().theme.background.gradient.end.rgb,
-      action: () => {
-        applyCSSVar([
-          'theme.background.gradient.end.rgb.r',
-          'theme.background.gradient.end.rgb.g',
-          'theme.background.gradient.end.rgb.b'
-        ]);
-        toolbar.current.update.style();
-      }
-    })
-  };
-
   const colorArea = node('div', [
     themeSetting.control.background.color.wrap()
-  ]);
-
-  const gradientArea = node('div', [
-    themeSetting.control.background.gradient.start.wrap(),
-    themeSetting.control.background.gradient.end.wrap()
   ]);
 
   themeSetting.control.background.typeCollapse = new Collapse({
@@ -198,9 +92,6 @@ themeSetting.background = (parent) => {
     target: [{
       id: themeSetting.control.background.type.radioSet[2].radio.value,
       content: colorArea
-    }, {
-      id: themeSetting.control.background.type.radioSet[3].radio.value,
-      content: gradientArea
     }]
   });
 
@@ -221,69 +112,41 @@ themeSetting.background = (parent) => {
 
 };
 
-// Layout: the colour of the container that holds the bookmarks
-themeSetting.layout = (parent) => {
+// Bookmarks: the colour of the surface that contains the bookmark tiles
+themeSetting.bookmarks = (parent) => {
 
-  const layoutColor = themeSetting.control.layout.color;
+  themeSetting.control.bookmarks = {};
 
-  layoutColor.by = new Control_radio({
+  themeSetting.control.bookmarks.color = new Control_hex({
     object: state.get.current(),
-    radioGroup: [
-      { id: 'theme-layout-by-theme', labelText: 'Transparent', description: 'No background colour behind the bookmarks.', value: 'theme' },
-      { id: 'theme-layout-by-custom', labelText: 'Custom colour', description: 'Use a custom colour behind the bookmarks.', value: 'custom' }
-    ],
-    label: 'Layout background colour',
-    groupName: 'theme-layout-by',
-    path: 'theme.layout.color.by',
-    action: () => {
-      applyCSSClass('theme.layout.color.by');
-      layoutColor.collapse.update();
-    }
-  });
-
-  layoutColor.color = new Control_hex({
-    object: state.get.current(),
-    path: 'theme.layout.color',
-    id: 'theme-layout-color',
-    labelText: 'Layout background colour',
-    defaultValue: state.get.default().theme.layout.color.rgb,
+    path: 'theme.bookmark.color',
+    id: 'theme-bookmark-color',
+    labelText: 'Bookmark island colour',
+    defaultValue: state.get.default().theme.bookmark.color.rgb,
     action: () => {
       applyCSSVar([
-        'theme.layout.color.rgb.r',
-        'theme.layout.color.rgb.g',
-        'theme.layout.color.rgb.b'
+        'theme.bookmark.color.rgb.r',
+        'theme.bookmark.color.rgb.g',
+        'theme.bookmark.color.rgb.b'
       ]);
+      applyCSSClass('theme.bookmark.color.by');
     }
-  });
-
-  layoutColor.area = node('div', [
-    layoutColor.color.wrap()
-  ]);
-
-  layoutColor.collapse = new Collapse({
-    type: 'radio',
-    radioGroup: layoutColor.by,
-    target: [{
-      id: layoutColor.by.radioSet[1].radio.value,
-      content: layoutColor.area
-    }]
   });
 
   parent.appendChild(
     node('div', [
-      layoutColor.by.wrap(),
-      form.wrap({
-        children: [
-          form.indent({
-            children: [
-              layoutColor.collapse.collapse()
-            ]
-          })
-        ]
-      })
+      themeSetting.control.bookmarks.color.wrap()
     ])
   );
 
+};
+
+themeSetting.settings = (parent) => {
+  themeSetting.accent(parent);
+  parent.appendChild(node('hr'));
+  themeSetting.background(parent);
+  parent.appendChild(node('hr'));
+  themeSetting.bookmarks(parent);
 };
 
 export { themeSetting };

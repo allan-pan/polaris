@@ -40,17 +40,6 @@
   position: relative;
 }
 
-.is-theme-layout-color-by-custom .layout {
-  background-color: rgba(var(--theme-layout-color-rgb-r), var(--theme-layout-color-rgb-g), var(--theme-layout-color-rgb-b), calc(var(--theme-layout-color-opacity) / 100));
-  border-radius: calc(var(--theme-radius) * 0.01em);
-  backdrop-filter: blur(calc(var(--theme-layout-color-blur) * 0.01em));
-}
-
-.is-theme-layout-color-by-custom.is-theme-header-color-by-custom .layout,
-.is-theme-layout-color-by-custom.is-theme-bookmark-color-by-custom .layout {
-  overflow: hidden;
-}
-
 .is-layout-direction-horizontal.is-layout-order-header-bookmark .layout {
   flex-direction: row;
   align-items: center;

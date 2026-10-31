@@ -31,10 +31,6 @@ const BookmarkTile = function({
           visual: node('div|class:bookmark-display-visual'),
           letter: complexNode({ tag: 'div', text: bookmarkData.link.display.visual.letter.text, attr: [{ key: 'class', value: 'bookmark-display-visual-letter' }] })
         },
-        name: {
-          name: node('div|class:bookmark-display-name'),
-          text: complexNode({ tag: 'div', text: bookmarkData.link.display.name.text, attr: [{ key: 'class', value: 'bookmark-display-name-text' }] })
-        }
       },
       background: {
         wrap: node('div|class:bookmark-background-wrap'),
@@ -125,7 +121,7 @@ const BookmarkTile = function({
         const bookmarkForm = new BookmarkForm({ bookmarkData: newBookmarkData });
 
         const editModal = new Modal({
-          heading: isValidString(newBookmarkData.link.display.name.text) ? 'Edit ' + newBookmarkData.link.display.name.text : 'Edit unnamed bookmark',
+          heading: 'Edit bookmark',
           content: bookmarkForm.form(),
           successText: 'Save',
           width: (state.get.current().bookmark.style === 'block') ? 60 : 70,
@@ -158,7 +154,7 @@ const BookmarkTile = function({
       func: () => {
 
         const removeModal = new Modal({
-          heading: isValidString(bookmarkData.link.display.name.text) ? 'Remove ' + bookmarkData.link.display.name.text : 'Remove unnamed bookmark',
+          heading: 'Remove bookmark',
           content: 'Are you sure you want to remove this Bookmark? This can not be undone.',
           successText: 'Remove',
           width: 'small',
@@ -234,23 +230,9 @@ const BookmarkTile = function({
       alignment.forEach((item, i) => {
         this.element.bookmark.classList.remove('is-bookmark-alignment-' + item);
       });
-      const order = ['visual-name', 'name-visual'];
-
-      order.forEach((item, i) => {
-        this.element.bookmark.classList.remove('is-bookmark-order-' + item);
-      });
-      const direction = ['vertical', 'horizontal'];
-
-      direction.forEach((item, i) => {
-        this.element.bookmark.classList.remove('is-bookmark-direction-' + item);
-      });
     };
 
     this.element.bookmark.classList.add('is-bookmark-alignment-' + bookmarkData.link.display.alignment);
-
-    this.element.bookmark.classList.add('is-bookmark-order-' + bookmarkData.link.display.order);
-
-    this.element.bookmark.classList.add('is-bookmark-direction-' + bookmarkData.link.display.direction);
 
     this.element.bookmark.style.setProperty('--bookmark-display-translate-x', bookmarkData.link.display.translate.x);
 
@@ -258,27 +240,23 @@ const BookmarkTile = function({
 
     this.element.bookmark.style.setProperty('--bookmark-display-rotate', bookmarkData.link.display.rotate);
 
-    this.element.bookmark.style.setProperty('--bookmark-display-gutter', bookmarkData.link.display.gutter);
-
     this.element.bookmark.style.setProperty('--bookmark-display-visual-size', bookmarkData.link.display.visual.size);
 
 
 
-    this.element.bookmark.style.setProperty('--bookmark-display-name-size', bookmarkData.link.display.name.size);
-
     if (bookmarkData.link.accent.by == 'custom') {
 
-      this.element.bookmark.style.setProperty('--theme-accent-rgb-r', bookmarkData.link.accent.rgb.r);
+      this.element.bookmark.style.setProperty('--bookmark-accent-rgb-r', bookmarkData.link.accent.rgb.r);
 
-      this.element.bookmark.style.setProperty('--theme-accent-rgb-g', bookmarkData.link.accent.rgb.g);
+      this.element.bookmark.style.setProperty('--bookmark-accent-rgb-g', bookmarkData.link.accent.rgb.g);
 
-      this.element.bookmark.style.setProperty('--theme-accent-rgb-b', bookmarkData.link.accent.rgb.b);
+      this.element.bookmark.style.setProperty('--bookmark-accent-rgb-b', bookmarkData.link.accent.rgb.b);
 
-      this.element.bookmark.style.setProperty('--theme-accent', 'var(--theme-accent-rgb-r), var(--theme-accent-rgb-g), var(--theme-accent-rgb-b)');
+      this.element.bookmark.style.setProperty('--bookmark-accent', 'var(--bookmark-accent-rgb-r), var(--bookmark-accent-rgb-g), var(--bookmark-accent-rgb-b)');
 
-      this.element.bookmark.style.setProperty('--theme-accent-text', '0, 0%, calc(((((var(--theme-accent-rgb-r) * var(--theme-t-r)) + (var(--theme-accent-rgb-g) * var(--theme-t-g)) + (var(--theme-accent-rgb-b) * var(--theme-t-b))) / 255) - var(--theme-t)) * -10000000%)');
+      this.element.bookmark.style.setProperty('--bookmark-accent-text', '0, 0%, calc(((((var(--bookmark-accent-rgb-r) * var(--theme-t-r)) + (var(--bookmark-accent-rgb-g) * var(--theme-t-g)) + (var(--bookmark-accent-rgb-b) * var(--theme-t-b))) / 255) - var(--theme-t)) * -10000000%)');
 
-      this.element.bookmark.style.setProperty('--bookmark-display-visual-color', 'var(--theme-accent)');
+      this.element.bookmark.style.setProperty('--bookmark-display-visual-color', 'var(--bookmark-accent)');
 
     };
 
@@ -306,15 +284,19 @@ const BookmarkTile = function({
 
       this.element.bookmark.style.setProperty('--bookmark-display-visual-color-focus-hover', 'var(--theme-color-text)');
 
-      this.element.bookmark.style.setProperty('--bookmark-display-name-color', 'var(--theme-color-text)');
 
-      this.element.bookmark.style.setProperty('--bookmark-display-name-color-focus-hover', 'var(--theme-color-text)');
 
       this.element.bookmark.style.setProperty('--button-link-text', 'var(--theme-color-text)');
 
       this.element.bookmark.style.setProperty('--button-link-text-focus-hover', 'var(--theme-color-text)');
 
       this.element.bookmark.style.setProperty('--button-link-text-active', 'var(--theme-color-text)');
+
+      if (bookmarkData.link.background.type == 'color') {
+        this.element.bookmark.style.setProperty('--theme-bookmark-item-opacity', 100);
+      } else {
+        this.element.bookmark.style.removeProperty('--theme-bookmark-item-opacity');
+      };
 
     };
 
@@ -340,7 +322,7 @@ const BookmarkTile = function({
 
   this.assemble = () => {
 
-    if (bookmarkData.link.display.visual.show || bookmarkData.link.display.name.show) {
+    if (bookmarkData.link.display.visual.show) {
       if (bookmarkData.link.display.visual.show) {
         switch (bookmarkData.link.display.visual.type) {
           case 'letter':
@@ -352,11 +334,6 @@ const BookmarkTile = function({
 
             break;
         };
-      };
-
-      if (bookmarkData.link.display.name.show && isValidString(bookmarkData.link.display.name.text)) {
-        this.element.content.display.name.name.appendChild(this.element.content.display.name.text);
-        this.element.content.display.display.appendChild(this.element.content.display.name.name);
       };
 
       this.element.content.display.wrap.appendChild(this.element.content.display.display);

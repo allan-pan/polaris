@@ -45,10 +45,6 @@
   padding-bottom: calc((var(--menu-content-space) / 4) * 1em);
 }
 
-.menu-content-overscroll .menu-content-item:last-child {
-  padding-bottom: calc((var(--menu-content-space) * 2) * 1em);
-}
-
 .menu-item-header {
   padding-bottom: calc((var(--menu-content-space) / 8) * 1em);
 }

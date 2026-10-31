@@ -32,16 +32,17 @@ export const ToolbarControl = function() {
       path: 'theme.accent',
       id: 'theme-accent-quick',
       type: 'color',
-      labelText: 'Accent colour',
+      labelText: 'Text colour',
       srOnly: true,
       inputButtonStyle: ['dot', 'line'],
       inputButtonClassList: ['toolbar-item'],
       action: () => {
-        applyCSSVar([
-          'theme.accent.rgb.r',
-          'theme.accent.rgb.g',
-          'theme.accent.rgb.b'
-        ]);
+        const html = document.querySelector('html');
+        const accent = state.get.current().theme.accent.rgb;
+        html.style.setProperty('--bookmark-accent-rgb-r', accent.r);
+        html.style.setProperty('--bookmark-accent-rgb-g', accent.g);
+        html.style.setProperty('--bookmark-accent-rgb-b', accent.b);
+        bookmark.render();
         this.update.style();
       }
     }),
@@ -201,7 +202,7 @@ export const ToolbarControl = function() {
 
         case 'accent':
 
-          add(state.get.current().theme.accent.rgb);
+          add({ r: 203, g: 166, b: 247 });
 
           break;
 

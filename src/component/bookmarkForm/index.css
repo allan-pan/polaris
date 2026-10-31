@@ -20,6 +20,18 @@
   padding-bottom: var(--bookmark-form-space);
 }
 
+.bookmark-form .form-inline .form-wrap:last-child {
+  flex-grow: 1;
+}
+
+.bookmark-form .form-inline {
+  width: 100%;
+}
+
+.bookmark-form-url > .form-fieldset + .form-fieldset {
+  margin-top: var(--bookmark-form-space);
+}
+
 .bookmark-form-aside {
   display: none;
 }

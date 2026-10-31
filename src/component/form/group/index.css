@@ -459,6 +459,7 @@
 .form-group>select.form-group-item-small,
 .form-group>input[type].form-group-item-small {
   width: 4em;
+  flex-grow: 0;
   flex-shrink: 0;
 }
 

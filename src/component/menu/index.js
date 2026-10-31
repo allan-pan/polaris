@@ -6,8 +6,7 @@ import { MenuFrame } from '../menuFrame';
 const menu = {};
 
 menu.navData = [
-  { name: 'Theme', active: true, overscroll: true, sub: ['Settings'] },
-  { name: 'Data', active: false, overscroll: true, sub: ['Backup'] }
+  { name: 'Settings', active: true, overscroll: true, sub: ['Theming', 'Backup'] }
 ];
 
 menu.element = {

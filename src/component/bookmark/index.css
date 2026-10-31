@@ -1,10 +1,8 @@
 :root {
   --bookmark-color: var(--theme-primary-020);
   --bookmark-color-focus-hover: var(--theme-primary-030);
-  --bookmark-display-visual-color: var(--theme-accent);
+  --bookmark-display-visual-color: var(--bookmark-accent);
   --bookmark-display-visual-color-focus-hover: var(--theme-primary-text-030);
-  --bookmark-display-name-color: var(--theme-primary-text-020);
-  --bookmark-display-name-color-focus-hover: var(--theme-primary-text-030);
 }
 
 .is-bookmark-style-block {
@@ -577,38 +575,6 @@
   font-weight: var(--theme-font-display-weight);
   font-style: var(--theme-font-display-style);
   font-size: calc(var(--bookmark-display-visual-size) * 0.1em);
-}
-
-.bookmark-display-name {
-  color: hsl(var(--bookmark-display-name-color));
-  font-size: calc(var(--bookmark-display-name-size) * 0.1em);
-  display: flex;
-  justify-content: center;
-  transition: color var(--layout-transition-extra-fast);
-}
-
-.bookmark:focus .bookmark-display-name,
-.bookmark:hover .bookmark-display-name,
-.bookmark:focus-within .bookmark-display-name {
-  color: hsl(var(--bookmark-display-name-color-focus-hover));
-}
-
-.is-bookmark-alignment-top-left .bookmark-display-name-text,
-.is-bookmark-alignment-center-left .bookmark-display-name-text,
-.is-bookmark-alignment-bottom-left .bookmark-display-name-text {
-  text-align: left;
-}
-
-.is-bookmark-alignment-top-center .bookmark-display-name-text,
-.is-bookmark-alignment-center-center .bookmark-display-name-text,
-.is-bookmark-alignment-bottom-center .bookmark-display-name-text {
-  text-align: center;
-}
-
-.is-bookmark-alignment-top-right .bookmark-display-name-text,
-.is-bookmark-alignment-center-right .bookmark-display-name-text,
-.is-bookmark-alignment-bottom-right .bookmark-display-name-text {
-  text-align: right;
 }
 
 .bookmark-back {

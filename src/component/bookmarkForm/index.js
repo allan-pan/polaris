@@ -35,6 +35,13 @@ export const BookmarkForm = function({
   };
 
   this.selectOption = {};
+  this.backgroundMode = {
+    type: bookmarkData.link.background.show ? 'image' : 'color'
+  };
+
+  if (this.backgroundMode.type === 'color') {
+    bookmarkData.link.color.by = 'custom';
+  };
 
   this.selectOption.item = () => {
 
@@ -85,38 +92,12 @@ export const BookmarkForm = function({
           { id: 'toolbar-position-bottom-center', labelText: 'Bottom Center', value: 'bottom-center', position: 8 },
           { id: 'toolbar-position-bottom-right', labelText: 'Bottom Right', value: 'bottom-right', position: 9 }
         ],
-        label: 'Visual Element and Name alignment',
+        label: 'Text alignment',
         groupName: 'display-alignment',
         path: 'display.alignment',
         gridSize: '3x3',
         action: () => {
           this.preview.update.assemble(bookmarkData);
-        }
-      }),
-      direction: new Control_radio({
-        object: bookmarkData.link,
-        radioGroup: [
-          { id: 'display-direction-vertical', labelText: 'Vertical', description: 'Stack the Visual Element and Name one above the other.', value: 'vertical' },
-          { id: 'display-direction-horizontal', labelText: 'Horizontal', description: 'Arrange the Visual Element and Name side by side.', value: 'horizontal' }
-        ],
-        groupName: 'display-direction',
-        path: 'display.direction',
-        action: () => {
-          this.disable();
-          this.preview.update.style(bookmarkData);
-        }
-      }),
-      order: new Control_radio({
-        object: bookmarkData.link,
-        radioGroup: [
-          { id: 'display-order-visual-name', labelText: 'Visual element then name', description: 'Place the Visual Element before the Name.', value: 'visual-name' },
-          { id: 'display-order-name-visual', labelText: 'Name then visual element', description: 'Place the Name before the Visual Element.', value: 'name-visual' }
-        ],
-        groupName: 'display-order',
-        path: 'display.order',
-        action: () => {
-          this.disable();
-          this.preview.update.style(bookmarkData);
         }
       }),
       rotate: new Control_sliderSlim({
@@ -134,7 +115,7 @@ export const BookmarkForm = function({
       }),
       translate: {
         label: form.label({
-          text: 'Adjust Visual Element position',
+          text: 'Adjust Text position',
           noPadding: true
         }),
         x: new Control_sliderSlim({
@@ -164,26 +145,12 @@ export const BookmarkForm = function({
           }
         })
       },
-      gutter: new Control_sliderSlim({
-        object: bookmarkData.link,
-        path: 'display.gutter',
-        id: 'display-gutter',
-        labelText: 'Gutter',
-        value: bookmarkData.link.display.gutter,
-        defaultValue: bookmarkDefault.display.gutter,
-        min: bookmarkMinMax.display.gutter.min,
-        max: bookmarkMinMax.display.gutter.max,
-        action: () => {
-          this.preview.update.style(bookmarkData);
-        }
-      }),
       visual: {
         show: new Control_checkbox({
           object: bookmarkData.link,
           path: 'display.visual.show',
           id: 'display-visual-show',
-          labelText: 'Show Visual Element',
-          description: 'Display a Letter or an Image on this Bookmark hexagon.',
+          labelText: 'Show Text',
           action: () => {
             this.disable();
             this.collapse.display.visual.update();
@@ -194,7 +161,7 @@ export const BookmarkForm = function({
           object: bookmarkData.link,
           path: 'display.visual.size',
           id: 'display-visual-size',
-          labelText: 'Visual size',
+          labelText: 'Text size',
           value: bookmarkData.link.display.visual.size,
           defaultValue: bookmarkDefault.display.visual.size,
           min: bookmarkMinMax.display.visual.size.min,
@@ -218,56 +185,15 @@ export const BookmarkForm = function({
           })
         },
       },
-      name: {
-        show: new Control_checkbox({
-          object: bookmarkData.link,
-          path: 'display.name.show',
-          id: 'display-name-show',
-          labelText: 'Show Name',
-          action: () => {
-            this.disable();
-            this.collapse.display.name.update();
-            this.preview.update.assemble(bookmarkData);
-          }
-        }),
-        text: new Control_text({
-          object: bookmarkData.link,
-          path: 'display.name.text',
-          id: 'display-name-text',
-          value: bookmarkData.link.display.name.text,
-          placeholder: 'Example',
-          labelText: 'Bookmark name',
-          srOnly: true,
-          action: () => {
-            this.preview.update.assemble(bookmarkData);
-          }
-        }),
-        size: new Control_sliderSlim({
-          object: bookmarkData.link,
-          path: 'display.name.size',
-          id: 'display-name-size',
-          labelText: 'Name size',
-          value: bookmarkData.link.display.name.size,
-          defaultValue: bookmarkDefault.display.name.size,
-          min: bookmarkMinMax.display.name.size.min,
-          max: bookmarkMinMax.display.name.size.max,
-          action: () => {
-            this.preview.update.style(bookmarkData);
-          }
-        })
-      }
     },
     accent: {
-      by: new Control_radio({
-        object: bookmarkData.link,
-        radioGroup: [
-          { id: 'accent-by-theme', labelText: 'Theme Accent', description: 'Use the Accent defined by the Theme.', value: 'theme' },
-          { id: 'accent-by-custom', labelText: 'Custom Accent', description: 'Override the Theme Accent.', value: 'custom' }
-        ],
-        groupName: 'accent-by',
-        path: 'accent.by',
+      custom: new Control_checkbox({
+        object: { enabled: bookmarkData.link.accent.by === 'custom' },
+        path: 'enabled',
+        id: 'accent-custom',
+        labelText: 'Custom text colour',
         action: () => {
-          this.collapse.accent.update();
+          bookmarkData.link.accent.by = this.control.bookmark.accent.custom.checked() ? 'custom' : 'theme';
           this.disable();
           this.preview.update.assemble(bookmarkData);
         }
@@ -276,7 +202,7 @@ export const BookmarkForm = function({
         object: bookmarkData.link,
         path: 'accent',
         id: 'accent',
-        labelText: 'Accent',
+        labelText: 'Text colour',
         srOnly: true,
         defaultValue: bookmarkDefault.accent.rgb,
         action: () => {
@@ -285,16 +211,20 @@ export const BookmarkForm = function({
       })
     },
     color: {
-      by: new Control_radio({
-        object: bookmarkData.link,
+      mode: new Control_radio({
+        object: this.backgroundMode,
         radioGroup: [
-          { id: 'color-by-theme', labelText: 'Theme colour', description: 'Use the Colour defined by the Theme.', value: 'theme' },
-          { id: 'color-by-custom', labelText: 'Custom colour', description: 'Override the Theme colour.', value: 'custom' }
+          { id: 'background-type-color', labelText: 'Solid colour', value: 'color' },
+          { id: 'background-type-image', labelText: 'Image', value: 'image' }
         ],
-        groupName: 'color-by',
-        path: 'color.by',
+        groupName: 'bookmark-background-type',
+        path: 'type',
         action: () => {
-          this.collapse.color.update();
+          bookmarkData.link.background.show = this.backgroundMode.type === 'image';
+          bookmarkData.link.background.type = this.backgroundMode.type;
+          if (this.backgroundMode.type === 'color') {
+            bookmarkData.link.color.by = 'custom';
+          };
           this.disable();
           this.preview.update.assemble(bookmarkData);
         }
@@ -313,30 +243,6 @@ export const BookmarkForm = function({
       }),
     },
     background: {
-      show: new Control_checkbox({
-        object: bookmarkData.link,
-        path: 'background.show',
-        id: 'background-show',
-        labelText: 'Show background',
-        description: 'Display an Image Background on this Bookmark tile.',
-        action: () => {
-          this.collapse.background.update();
-          this.disable();
-          this.preview.update.assemble(bookmarkData);
-        }
-      }),
-      type: new Control_radio({
-        object: bookmarkData.link,
-        radioGroup: [
-          { id: 'background-type-image', labelText: 'Image', value: 'image' }
-        ],
-        groupName: 'background-type',
-        path: 'background.type',
-        action: () => {
-          this.disable();
-          this.preview.update.assemble(bookmarkData);
-        }
-      }),
       image: {
         url: new Control_text({
           object: bookmarkData.link,
@@ -391,15 +297,10 @@ export const BookmarkForm = function({
     object: bookmarkData.propagate,
     path: 'display',
     id: 'apply-to-all-display',
-    labelText: 'Apply "Show Visual Element" and "Show Name" to other Bookmarks',
-    description: [
-      'The Letter, Image and Name text will not be shared.',
-      'Useful for hiding the Visual Elements or Names on all Bookmarks.'
-    ]
+    labelText: 'Apply text settings to all other bookmarks'
   });
 
   this.control.propagate.visualAlert = new Alert({
-    iconName: 'propagate',
     children: [this.control.propagate.visual.wrap()]
   });
 
@@ -407,15 +308,10 @@ export const BookmarkForm = function({
     object: bookmarkData.propagate,
     path: 'layout',
     id: 'apply-to-all-layout',
-    labelText: 'Apply Layout to other Bookmarks',
-    description: [
-      'When saved, apply the above Layout to all other Bookmarks.',
-      'Only the Visual and Name size, Alignment, Order, Position and Gutter will be will be applied to all.'
-    ]
+    labelText: 'Apply tile shape to all other bookmarks'
   });
 
   this.control.propagate.layoutAlert = new Alert({
-    iconName: 'propagate',
     children: [this.control.propagate.layout.wrap()]
   });
 
@@ -423,15 +319,10 @@ export const BookmarkForm = function({
     object: bookmarkData.propagate,
     path: 'theme',
     id: 'apply-to-all-theme',
-    labelText: 'Apply Theme to other Bookmarks',
-    description: [
-      'When saved, apply the above Theme to all other Bookmarks.',
-      'Only the Colour and Accent will be applied to all.'
-    ]
+    labelText: 'Apply theme settings to all other bookmarks'
   });
 
   this.control.propagate.themeAlert = new Alert({
-    iconName: 'propagate',
     children: [this.control.propagate.theme.wrap()]
   });
 
@@ -471,20 +362,6 @@ export const BookmarkForm = function({
     ]);
   };
 
-  this.area.display.name = () => {
-    return node('div', [
-      form.wrap({
-        children: [
-          form.indent({
-            children: [
-              this.control.bookmark.display.name.text.wrap()
-            ]
-          })
-        ]
-      })
-    ]);
-  };
-
   this.area.accent = () => {
     return node('div', [
       this.control.bookmark.accent.color.wrap()
@@ -499,7 +376,6 @@ export const BookmarkForm = function({
 
   this.area.background = () => {
     return node('div', [
-      this.control.bookmark.background.type.radioSet[0].wrap(),
       form.wrap({
         children: [
           form.indent({
@@ -513,26 +389,51 @@ export const BookmarkForm = function({
     ]);
   };
 
+  this.area.solidColor = () => {
+    return node('div', [
+      this.control.bookmark.color.color.wrap()
+    ]);
+  };
+
   this.area.visual = () => {
     return form.fieldset({
       children: [
         form.wrap({
           children: [
-            node('h2:Visual & Name|class:mb-2'),
-            node('p:Display a Letter, Image and a Name on this Bookmark tile.|class:mb-5')
-          ]
-        }),
-        form.wrap({
-          children: [
+            node('h6:Text Settings|class:mb-4'),
             form.indent({
               children: [
-                this.control.bookmark.display.visual.show.wrap(),
-                this.collapse.display.visual.collapse(),
+                form.inline({
+                  gap: 'small',
+                  children: [
+                    this.control.bookmark.display.visual.show.wrap(),
+                    this.control.bookmark.display.visual.letter.text.wrap()
+                  ]
+                }),
                 node('hr'),
-                this.control.bookmark.display.name.show.wrap(),
-                this.collapse.display.name.collapse(),
+                this.control.bookmark.display.visual.size.wrap(),
                 node('hr'),
-                this.control.propagate.visualAlert.wrap()
+                this.control.bookmark.display.alignment.wrap(),
+                node('hr'),
+                form.wrap({
+                  children: [
+                    this.control.bookmark.display.translate.label
+                  ]
+                }),
+                this.control.bookmark.display.translate.x.wrap(),
+                this.control.bookmark.display.translate.y.wrap(),
+                this.control.bookmark.display.rotate.wrap(),
+                node('hr')
+              ]
+            }),
+            node('h6:Tile Shape|class:mb-4'),
+            form.indent({
+              children: [
+                this.control.bookmark.shape.wide.wrap(),
+                this.control.bookmark.shape.tall.wrap(),
+                node('hr'),
+                this.control.propagate.visualAlert.wrap(),
+                this.control.propagate.layoutAlert.wrap()
               ]
             })
           ]
@@ -544,12 +445,6 @@ export const BookmarkForm = function({
   this.area.address = () => {
     return form.fieldset({
       children: [
-        form.wrap({
-          children: [
-            node('h2:Address|class:mb-2'),
-            complexNode({ tag: 'p', text: 'Be sure to use the full URL and include <strong>"https://..."</strong>', complexText: true, attr: [{ key: 'class', value: 'mb-5' }] })
-          ]
-        }),
         form.wrap({
           children: [
             form.indent({
@@ -568,60 +463,9 @@ export const BookmarkForm = function({
       children: [
         form.wrap({
           children: [
-            node('h2:Position|class:mb-2'),
-            node('p:Where to place this Bookmark among the others.|class:mb-5')
-          ]
-        }),
-        form.wrap({
-          children: [
             form.indent({
               children: [
                 this.control.position.wrap()
-              ]
-            })
-          ]
-        })
-      ]
-    });
-  };
-
-  this.area.layout = () => {
-    return form.fieldset({
-      children: [
-        form.wrap({
-          children: [
-            node('h2:Layout|class:mb-2'),
-            node('p:Change the Visual Element and Name position, scale and orientation.|class:mb-5')
-          ]
-        }),
-        form.wrap({
-          children: [
-            form.indent({
-              children: [
-                this.control.bookmark.display.visual.size.wrap(),
-                this.control.bookmark.display.name.size.wrap(),
-                node('hr'),
-                this.control.bookmark.display.alignment.wrap(),
-                node('hr'),
-                form.wrap({
-                  children: [
-                    this.control.bookmark.display.translate.label
-                  ]
-                }),
-                this.control.bookmark.display.translate.x.wrap(),
-                this.control.bookmark.display.translate.y.wrap(),
-                this.control.bookmark.display.rotate.wrap(),
-                node('hr'),
-                this.control.bookmark.display.direction.wrap(),
-                node('hr'),
-                this.control.bookmark.display.order.wrap(),
-                node('hr'),
-                this.control.bookmark.display.gutter.wrap(),
-                node('hr'),
-                this.control.bookmark.shape.wide.wrap(),
-                this.control.bookmark.shape.tall.wrap(),
-                node('hr'),
-                this.control.propagate.layoutAlert.wrap()
               ]
             })
           ]
@@ -635,42 +479,37 @@ export const BookmarkForm = function({
       children: [
         form.wrap({
           children: [
-            node('h2:Theme|class:mb-2'),
-            node('p:Override the Theme and Accent colour.|class:mb-5')
-          ]
-        }),
-        form.wrap({
-          children: [
+            node('h6:Bookmark Background|class:mb-4'),
             form.indent({
               children: [
-                this.control.bookmark.color.by.wrap(),
+                this.control.bookmark.color.mode.radioSet[0].wrap(),
                 form.wrap({
                   children: [
                     form.indent({
                       children: [
-                        this.collapse.color.collapse()
+                        this.control.bookmark.color.color.wrap()
+                      ]
+                    })
+                  ]
+                }),
+                this.control.bookmark.color.mode.radioSet[1].wrap(),
+                form.wrap({
+                  children: [
+                    form.indent({
+                      children: [
+                        this.control.bookmark.background.image.url.wrap(),
+                        this.helper.bookmark.background.image.wrap()
                       ]
                     })
                   ]
                 }),
                 node('hr'),
-                this.control.bookmark.accent.by.wrap(),
+                this.control.bookmark.accent.custom.wrap(),
                 form.wrap({
                   children: [
                     form.indent({
                       children: [
-                        this.collapse.accent.collapse()
-                      ]
-                    })
-                  ]
-                }),
-                node('hr'),
-                this.control.bookmark.background.show.wrap(),
-                form.wrap({
-                  children: [
-                    form.indent({
-                      children: [
-                        this.collapse.background.collapse()
+                        this.control.bookmark.accent.color.wrap()
                       ]
                     })
                   ]
@@ -694,55 +533,20 @@ export const BookmarkForm = function({
           content: this.area.display.visual()
         }]
       }),
-      name: new Collapse({
-        type: 'checkbox',
-        checkbox: this.control.bookmark.display.name.show,
-        target: [{
-          content: this.area.display.name()
-        }]
-      })
     },
-    color: new Collapse({
-      type: 'radio',
-      radioGroup: this.control.bookmark.color.by,
-      target: [{
-        id: this.control.bookmark.color.by.radioSet[1].radio.value,
-        content: this.area.color()
-      }]
-    }),
-    accent: new Collapse({
-      type: 'radio',
-      radioGroup: this.control.bookmark.accent.by,
-      target: [{
-        id: this.control.bookmark.accent.by.radioSet[1].radio.value,
-        content: this.area.accent()
-      }]
-    }),
-    background: new Collapse({
-      type: 'checkbox',
-      checkbox: this.control.bookmark.background.show,
-      target: [{
-        content: this.area.background()
-      }]
-    })
   };
 
   this.tab = new Tab({
     group: [{
-      tabText: 'Visual & Name',
-      area: this.area.visual(),
+      tabText: 'Details',
+      area: node('div|class:bookmark-form-url', [
+        this.area.address(),
+        this.area.position()
+      ]),
       active: true
     }, {
-      tabText: 'Address',
-      area: this.area.address(),
-      active: false
-    }, {
-      tabText: 'Position',
-      area: this.area.position(),
-      active: false
-    }, {
-      tabText: 'Layout',
-      area: this.area.layout(),
+      tabText: 'Display',
+      area: this.area.visual(),
       active: false
     }, {
       tabText: 'Theme',
@@ -764,15 +568,7 @@ export const BookmarkForm = function({
       this.control.bookmark.display.visual.size.disable();
     };
 
-    if (bookmarkData.link.display.name.show) {
-      this.control.bookmark.display.name.text.enable();
-      this.control.bookmark.display.name.size.enable();
-    } else {
-      this.control.bookmark.display.name.text.disable();
-      this.control.bookmark.display.name.size.disable();
-    };
-
-    if (bookmarkData.link.display.visual.show || bookmarkData.link.display.name.show) {
+    if (bookmarkData.link.display.visual.show) {
       this.control.bookmark.display.translate.label.classList.remove('disabled');
       this.control.bookmark.display.translate.x.enable();
       this.control.bookmark.display.translate.y.enable();
@@ -786,47 +582,24 @@ export const BookmarkForm = function({
       this.control.bookmark.display.alignment.disable();
     };
 
-    if (bookmarkData.link.display.visual.show && bookmarkData.link.display.name.show) {
-      this.control.bookmark.display.direction.enable();
-      this.control.bookmark.display.order.enable();
-      this.control.bookmark.display.gutter.enable();
-    } else {
-      this.control.bookmark.display.direction.disable();
-      this.control.bookmark.display.order.disable();
-      this.control.bookmark.display.gutter.disable();
-    };
-
-    switch (bookmarkData.link.color.by) {
-      case 'theme':
-        this.control.bookmark.color.color.disable();
-        break;
-
-      case 'custom':
+    if (this.backgroundMode.type === 'color') {
         this.control.bookmark.color.color.enable();
-        break;
-    };
-
-    switch (bookmarkData.link.accent.by) {
-      case 'theme':
-        this.control.bookmark.accent.color.disable();
-        break;
-
-      case 'custom':
-        this.control.bookmark.accent.color.enable();
-        break;
-    };
-
-    if (bookmarkData.link.background.show) {
-      this.control.bookmark.background.type.enable();
-
-      switch (bookmarkData.link.background.type) {
-        case 'image':
-          this.control.bookmark.background.image.url.enable();
-          this.helper.bookmark.background.image.enable();
-          break;
-      };
     } else {
-      this.control.bookmark.background.type.disable();
+      this.control.bookmark.color.color.disable();
+    };
+
+    if (this.control.bookmark.accent.custom.checked()) {
+        this.control.bookmark.accent.color.enable();
+    } else {
+      this.control.bookmark.accent.color.disable();
+    };
+
+    this.control.bookmark.color.mode.enable();
+
+    if (this.backgroundMode.type === 'image') {
+      this.control.bookmark.background.image.url.enable();
+      this.helper.bookmark.background.image.enable();
+    } else {
       this.control.bookmark.background.image.url.disable();
       this.helper.bookmark.background.image.disable();
     };
@@ -840,10 +613,6 @@ export const BookmarkForm = function({
 
     this.control.bookmark.display.visual.letter.text.update();
 
-
-    this.control.bookmark.display.name.show.update();
-
-    this.control.bookmark.display.name.text.update();
 
     this.control.bookmark.url.update();
 

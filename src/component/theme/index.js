@@ -121,6 +121,10 @@ theme.color = {
       };
     });
 
+    html.style.setProperty('--theme-accent-rgb-r', 116);
+    html.style.setProperty('--theme-accent-rgb-g', 199);
+    html.style.setProperty('--theme-accent-rgb-b', 236);
+
     for (let i = 1; i <= state.get.current().theme.color.shades; i++) {
       html.style.setProperty(`--theme-primary-${i}`, `var(--theme-primary-${i}-h), calc(var(--theme-primary-${i}-s) * 1%), calc(var(--theme-primary-${i}-l) * 1%)`);
     };
@@ -204,10 +208,14 @@ theme.init = () => {
   theme.font.ui.load();
   theme.background.area.render();
   theme.background.image.render();
+  const bookmarkAccent = state.get.current().theme.accent.rgb;
+  const html = document.querySelector('html');
+  html.style.setProperty('--bookmark-accent-rgb-r', bookmarkAccent.r);
+  html.style.setProperty('--bookmark-accent-rgb-g', bookmarkAccent.g);
+  html.style.setProperty('--bookmark-accent-rgb-b', bookmarkAccent.b);
+  html.style.setProperty('--bookmark-accent', 'var(--bookmark-accent-rgb-r), var(--bookmark-accent-rgb-g), var(--bookmark-accent-rgb-b)');
+  html.style.setProperty('--bookmark-accent-text', '0, 0%, calc(((((var(--bookmark-accent-rgb-r) * var(--theme-t-r)) + (var(--bookmark-accent-rgb-g) * var(--theme-t-g)) + (var(--bookmark-accent-rgb-b) * var(--theme-t-b))) / 255) - var(--theme-t)) * -10000000%)');
   applyCSSVar([
-    'theme.accent.rgb.r',
-    'theme.accent.rgb.g',
-    'theme.accent.rgb.b',
     'theme.font.display.weight',
     'theme.font.display.style',
     'theme.font.ui.weight',

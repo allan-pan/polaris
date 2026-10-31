@@ -75,18 +75,14 @@ bookmark.item = {
 
           if (bookmarkData.propagate.display) {
             item.display.visual.show = bookmarkData.link.display.visual.show;
-            item.display.name.show = bookmarkData.link.display.name.show;
+            item.display.visual.size = bookmarkData.link.display.visual.size;
+            item.display.alignment = bookmarkData.link.display.alignment;
+            item.display.translate = bookmarkData.link.display.translate;
           };
 
           if (bookmarkData.propagate.layout) {
-            item.display.visual.size = bookmarkData.link.display.visual.size;
-            item.display.name.size = bookmarkData.link.display.name.size;
-            item.display.gutter = bookmarkData.link.display.gutter;
-            item.display.rotate = bookmarkData.link.display.rotate;
-            item.display.translate = bookmarkData.link.display.translate;
-            item.display.alignment = bookmarkData.link.display.alignment;
-            item.display.direction = bookmarkData.link.display.direction;
-            item.display.order = bookmarkData.link.display.order;
+            item.shape.wide = bookmarkData.link.shape.wide;
+            item.shape.tall = bookmarkData.link.shape.tall;
           };
 
           if (bookmarkData.propagate.theme) {

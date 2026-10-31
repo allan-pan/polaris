@@ -42,16 +42,14 @@ export const MenuContent = function({
 
       const formElement = this.element.form({ indent: true });
 
-      switch (this.makeId(activeNavData.name)) {
+      switch (this.makeId(item)) {
+        case 'backup':
+          dataSetting.backup(formElement);
+          break;
 
-        case 'theme':
+        default:
           themeSetting[this.makeId(item)](formElement);
           break;
-
-        case 'data':
-          dataSetting[this.makeId(item)](formElement);
-          break;
-
       };
 
       menuContentItem.appendChild(formElement);

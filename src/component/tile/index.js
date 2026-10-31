@@ -87,7 +87,6 @@ tile.item = {
 
           if (tileData.propagate.theme) {
             item.accent = tileData.link.accent;
-            item.color = tileData.link.color;
           };
 
         });

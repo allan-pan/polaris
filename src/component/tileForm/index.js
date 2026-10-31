@@ -319,7 +319,7 @@ export const TileForm = function({
     object: tileData.propagate,
     path: 'theme',
     id: 'apply-to-all-theme',
-    labelText: 'Apply theme settings to all other tiles'
+    labelText: 'Apply text colour to all other tiles'
   });
 
   this.control.propagate.themeAlert = new Alert({

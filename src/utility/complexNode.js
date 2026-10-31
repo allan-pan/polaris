@@ -10,17 +10,7 @@ export const complexNode = ({
 
   if (text) {
 
-    if (complexText) {
-
-      element.innerHTML = text;
-
-    } else {
-
-      let textNode = document.createTextNode(text);
-
-      element.appendChild(textNode);
-
-    };
+    element.appendChild(document.createTextNode(text));
 
   };
 

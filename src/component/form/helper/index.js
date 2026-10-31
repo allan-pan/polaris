@@ -12,17 +12,7 @@ export const helper = function({
 
   if (text) {
 
-    if (complexText) {
-
-      helper.innerHTML = text;
-
-    } else {
-
-      let textNode = document.createTextNode(text);
-
-      helper.appendChild(textNode);
-
-    };
+    helper.appendChild(document.createTextNode(text));
 
   };
 

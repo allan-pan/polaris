@@ -1,0 +1,15 @@
+{
+  "name": "Polaris",
+  "version": "1.1",
+  "manifest_version": 3,
+  "chrome_url_overrides": { "newtab": "index.html" },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "polaris@example.com",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  },
+  "icons": { "48": "icon/settings.svg" }
+}

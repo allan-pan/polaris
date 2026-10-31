@@ -50,7 +50,7 @@ export const ToolbarControl = function() {
       text: 'Add a new Tile',
       srOnly: true,
       iconName: 'add',
-      classList: ['toolbar-item'],
+      classList: ['toolbar-item', 'toolbar-item-add'],
       style: ['line'],
       func: () => {
         tile.add.render();
@@ -60,7 +60,7 @@ export const ToolbarControl = function() {
       text: 'Enter edit tile mode',
       srOnly: true,
       iconName: 'edit',
-      classList: ['toolbar-item'],
+      classList: ['toolbar-item', 'toolbar-item-edit'],
       style: ['line'],
       func: () => {
         tile.edit.toggle();
@@ -71,7 +71,7 @@ export const ToolbarControl = function() {
       text: 'Open settings menu',
       srOnly: true,
       iconName: 'settings',
-      classList: ['toolbar-item'],
+      classList: ['toolbar-item', 'toolbar-item-settings'],
       style: ['line'],
       func: () => {
         menu.toggle();

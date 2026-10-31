@@ -37,6 +37,26 @@
   transition: opacity var(--layout-transition-extra-fast);
 }
 
+.is-toolbar-location-corner.is-toolbar-position-bottom-right .toolbar .toolbar-item .icon {
+  font-size: 3em;
+}
+
+.is-toolbar-location-corner.is-toolbar-position-bottom-right .toolbar-item-add,
+.is-toolbar-location-corner.is-toolbar-position-bottom-right .toolbar-item-edit {
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--layout-transition-extra-fast), visibility 0s linear 0.2s;
+}
+
+.is-toolbar-location-corner.is-toolbar-position-bottom-right .form-group:hover .toolbar-item-add,
+.is-toolbar-location-corner.is-toolbar-position-bottom-right .form-group:hover .toolbar-item-edit {
+  pointer-events: auto;
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
 .is-toolbar-location-header.is-header-item-justify-left .toolbar {
   justify-content: flex-start;
 }

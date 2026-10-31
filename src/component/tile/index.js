@@ -1,4 +1,5 @@
 import { state } from '../state';
+import { data } from '../data';
 import { layout } from '../layout';
 
 import { TileItem } from '../tileItem';
@@ -46,13 +47,14 @@ tile.item = {
     add: (tileData) => {
 
       tile.all.splice(tileData.position.destination, 0, tileData.link);
+      data.save();
 
     },
     edit: (tileData) => {
 
       tile.all.splice(tileData.position.origin, 1);
-
       tile.all.splice(tileData.position.destination, 0, tileData.link);
+      data.save();
 
     },
     move: (tileData) => {
@@ -60,11 +62,13 @@ tile.item = {
       tileData.link = tile.all.splice(tileData.position.origin, 1)[0];
 
       tile.all.splice(tileData.position.destination, 0, tileData.link);
+      data.save();
 
     },
     remove: (tileData) => {
 
       tile.all.splice(tileData.position.origin, 1);
+      data.save();
 
     },
     propagate: (tileData) => {
@@ -91,6 +95,7 @@ tile.item = {
 
         });
 
+        data.save();
       };
 
     }

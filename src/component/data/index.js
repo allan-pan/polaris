@@ -5,13 +5,47 @@ import { appName } from '../appName';
 import { dateTime } from '../../utility/dateTime';
 
 const data = {};
+const storageKey = appName;
+
+data.set = (key, value) => {
+  localStorage.setItem(key, value);
+};
+
+data.get = (key) => {
+  return localStorage.getItem(key);
+};
 
 // the current settings and tiles, in the same format as a backup file
 data.snapshot = () => {
+  const savedState = JSON.parse(JSON.stringify(state.get.current()));
+  savedState.modal = false;
+  savedState.menu = false;
+  savedState.tile.edit = false;
+  savedState.tile.add = false;
+
   return {
     [appName]: true,
-    state: state.get.current(),
+    state: savedState,
     tile: tile.all
+  };
+};
+
+data.save = () => {
+  data.set(storageKey, JSON.stringify(data.snapshot()));
+};
+
+data.load = () => {
+  const stored = data.get(storageKey) || data.get('polaris-data');
+
+  if (!stored) {
+    return null;
+  };
+
+  try {
+    return JSON.parse(stored);
+  } catch (error) {
+    console.error('Unable to load stored Polaris data.', error);
+    return null;
   };
 };
 
@@ -53,7 +87,18 @@ data.export = () => {
 };
 
 data.init = () => {
-  state.set.default();
+  const stored = data.load();
+
+  if (stored) {
+    state.current = stored.state;
+    state.current.modal = false;
+    state.current.menu = false;
+    state.current.tile.edit = false;
+    state.current.tile.add = false;
+    tile.all = stored.tile;
+  } else {
+    state.set.default();
+  };
 };
 
 export { data };

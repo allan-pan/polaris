@@ -1,4 +1,5 @@
 import { state } from '../state';
+import { data } from '../data';
 import { menu } from '../menu';
 import { tile } from '../tile';
 import { theme } from '../theme';
@@ -43,6 +44,7 @@ export const ToolbarControl = function() {
         html.style.setProperty('--tile-accent-rgb-g', accent.g);
         html.style.setProperty('--tile-accent-rgb-b', accent.b);
         tile.render();
+        data.save();
         this.update.style();
       }
     }),

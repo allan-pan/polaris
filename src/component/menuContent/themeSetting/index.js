@@ -1,4 +1,5 @@
 import { state } from '../../state';
+import { data } from '../../data';
 import { toolbar } from '../../toolbar';
 import { tile } from '../../tile';
 
@@ -31,6 +32,7 @@ themeSetting.accent = (parent) => {
       html.style.setProperty('--tile-accent-rgb-g', accent.g);
       html.style.setProperty('--tile-accent-rgb-b', accent.b);
       tile.render();
+      data.save();
       toolbar.current.update.style();
     }
   });
@@ -61,6 +63,7 @@ themeSetting.background = (parent) => {
         'theme.background.color.rgb.g',
         'theme.background.color.rgb.b'
       ]);
+      data.save();
       toolbar.current.update.style();
     }
   });
@@ -91,6 +94,7 @@ themeSetting.tiles = (parent) => {
         'theme.tile.color.rgb.b'
       ]);
       applyCSSClass('theme.tile.color.by');
+      data.save();
     }
   });
 

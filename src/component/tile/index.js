@@ -278,6 +278,8 @@ tile.render = () => {
 
   tile.sort.bind();
 
+  layout.tile.size();
+
 };
 
 tile.init = () => {

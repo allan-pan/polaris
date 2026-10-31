@@ -54,6 +54,7 @@ layout.area = {
       state.get.current().layout.breakpoint = breakpoint;
 
       layout.breakpoint.render();
+      layout.tile.size();
 
     });
 
@@ -130,6 +131,41 @@ layout.breakpoint = {
         break;
 
     };
+
+  }
+};
+
+layout.tile = {
+  size: () => {
+
+    if (!tile.element.list.isConnected || layout.element.tile.clientWidth === 0) {
+      return;
+    };
+
+    const listStyle = window.getComputedStyle(tile.element.list);
+    const areaStyle = window.getComputedStyle(tile.element.area);
+    const cellWidth = parseFloat(listStyle.getPropertyValue('--tile-cell-width')) * parseFloat(listStyle.fontSize);
+    const gap = parseFloat(listStyle.columnGap) || 0;
+    const padding = parseFloat(areaStyle.paddingLeft) + parseFloat(areaStyle.paddingRight);
+
+    if (!Number.isFinite(cellWidth) || cellWidth <= 0) {
+      return;
+    };
+
+    const availableWidth = layout.element.tile.clientWidth - padding;
+    const maxColumnCount = Math.max(1, Math.floor((availableWidth + gap) / (cellWidth + gap)));
+    const wideTilesUseTwoColumns = window.innerWidth >= 900 && ['md', 'lg', 'xl', 'xxl'].includes(state.get.current().layout.breakpoint);
+    const requiredColumnCount = tile.all.reduce((count, item) => {
+
+      return count + (wideTilesUseTwoColumns && item.shape.wide ? 2 : 1);
+
+    }, 0);
+    const columnCount = Math.min(Math.max(1, requiredColumnCount), maxColumnCount);
+    const width = (columnCount * cellWidth) + ((columnCount - 1) * gap) + padding;
+
+    layout.element.tile.style.setProperty('--tile-column-count', columnCount);
+    layout.element.tile.style.setProperty('--tile-area-width', `${width}px`);
+
   }
 };
 

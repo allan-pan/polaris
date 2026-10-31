@@ -33,9 +33,10 @@
 }
 
 .tile-area {
-  flex-grow: 1;
+  flex-grow: 0;
   padding: calc(var(--layout-space) * var(--layout-padding));
-  width: 100%;
+  width: var(--tile-area-width, 100%);
+  align-self: center;
 }
 
 .is-theme-tile-color-by-custom .tile-area {
@@ -97,7 +98,7 @@
   display: grid;
   grid-auto-rows: var(--tile-cell-height);
   gap: calc(var(--layout-space) * var(--layout-gutter));
-  grid-template-columns: repeat(auto-fill, minmax(var(--tile-cell-width), 1fr));
+  grid-template-columns: repeat(var(--tile-column-count, 1), var(--tile-cell-width));
   grid-auto-flow: dense;
 }
 

@@ -1,0 +1,8 @@
+<svg version="1.2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+	<style>
+		.s0 { fill: none;stroke: #89dceb;stroke-linecap: round;stroke-linejoin: round;stroke-width: 5 } 
+		.s1 { fill: #89dceb;stroke: #89dceb;stroke-linecap: round;stroke-linejoin: round;stroke-width: 5 } 
+	</style>
+	<path class="s0" d="m64 8q6 50 40 56-34 6-40 56-6-50-40-56 34-6 40-56z"/>
+	<path fill-rule="evenodd" class="s1" d="m64 67c-1.66 0-3-1.34-3-3 0-1.66 1.34-3 3-3 1.66 0 3 1.34 3 3 0 1.66-1.34 3-3 3z"/>
+</svg>

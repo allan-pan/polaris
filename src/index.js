@@ -8,7 +8,7 @@ component.layout.init();
 
 component.toolbar.init();
 
-component.bookmark.init();
+component.tile.init();
 
 component.pageLock.init();
 

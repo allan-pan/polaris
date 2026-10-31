@@ -1,0 +1,194 @@
+.tile-preview-area {
+  position: sticky;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  justify-items: center;
+  gap: 1em;
+  grid-template-rows: auto auto;
+}
+
+.tile-preview-grid {
+  display: grid;
+  grid-auto-rows: var(--tile-cell-height);
+  grid-template-columns: repeat(auto-fill, minmax(var(--tile-cell-width), 1fr));
+  grid-auto-flow: dense;
+}
+
+.tile-preview-grid-wide {
+  grid-template-columns: repeat(2, var(--tile-cell-width));
+}
+
+.tile-preview-grid-tall {
+  grid-template-rows: repeat(2, var(--tile-cell-height));
+}
+
+.tile-preview-grid-tall,
+.tile-preview-grid-wide {
+  font-size: 0.5em;
+}
+
+.tile.tile-preview.tile-wide {
+  grid-column: span 2;
+}
+
+.tile.tile-preview.tile-tall {
+  grid-row: span 2;
+}
+
+.is-tile-edit .tile.tile-preview .tile-front {
+  height: 100%;
+}
+
+.is-tile-line-show .tile.tile-preview .tile-front {
+  height: calc(100% - var(--layout-line-width));
+}
+
+.is-tile-url-show .tile.tile-preview:focus .tile-front,
+.is-tile-url-show .tile.tile-preview:focus-within .tile-front,
+.is-tile-url-show .tile.tile-preview:hover .tile-front {
+  height: calc(100% - var(--tile-url-height));
+}
+
+.tile.tile-preview .tile-control {
+  display: none;
+}
+
+.is-tile-edit .tile.tile-preview .tile-display {
+  font-size: 1em;
+}
+
+.is-tile-shadow-show.is-tile-orientation-bottom.is-tile-edit .tile.tile-preview .tile-front,
+.is-tile-shadow-show.is-tile-orientation-bottom.is-tile-edit .tile.tile-preview:hover .tile-front,
+.is-tile-shadow-show.is-tile-orientation-bottom.is-tile-edit .tile.tile-preview:focus .tile-front,
+.is-tile-shadow-show.is-tile-orientation-top.is-tile-edit .tile.tile-preview .tile-front,
+.is-tile-shadow-show.is-tile-orientation-top.is-tile-edit .tile.tile-preview:hover .tile-front,
+.is-tile-shadow-show.is-tile-orientation-top.is-tile-edit .tile.tile-preview:focus .tile-front {
+  box-shadow: none;
+}
+
+.is-tile-shadow-show.is-tile-orientation-bottom .tile.tile-preview:focus .tile-front,
+.is-tile-shadow-show.is-tile-orientation-bottom .tile.tile-preview:focus-within .tile-front,
+.is-tile-shadow-show.is-tile-orientation-bottom .tile.tile-preview:hover .tile-front,
+.is-tile-shadow-show.is-tile-orientation-bottom.is-tile-edit .tile.tile-preview:focus .tile-front,
+.is-tile-shadow-show.is-tile-orientation-bottom.is-tile-edit .tile.tile-preview:focus-within .tile-front,
+.is-tile-shadow-show.is-tile-orientation-bottom.is-tile-edit .tile.tile-preview:hover .tile-front {
+  box-shadow: var(--theme-shadow-bottom-large);
+}
+
+.is-tile-shadow-show.is-tile-orientation-top .tile.tile-preview:focus .tile-front,
+.is-tile-shadow-show.is-tile-orientation-top .tile.tile-preview:focus-within .tile-front,
+.is-tile-shadow-show.is-tile-orientation-top .tile.tile-preview:hover .tile-front,
+.is-tile-shadow-show.is-tile-orientation-top.is-tile-edit .tile.tile-preview:focus .tile-front,
+.is-tile-shadow-show.is-tile-orientation-top.is-tile-edit .tile.tile-preview:focus-within .tile-front,
+.is-tile-shadow-show.is-tile-orientation-top.is-tile-edit .tile.tile-preview:hover .tile-front {
+  box-shadow: var(--theme-shadow-top-large);
+}
+
+.is-tile-orientation-top.is-tile-url-show .tile.tile-preview:focus-within .tile-url,
+.is-tile-orientation-top.is-tile-url-show .tile.tile-preview:focus .tile-url,
+.is-tile-orientation-top.is-tile-url-show .tile.tile-preview:hover .tile-url {
+  top: 0;
+}
+
+.is-tile-orientation-bottom.is-tile-url-show .tile.tile-preview:focus-within .tile-url,
+.is-tile-orientation-bottom.is-tile-url-show .tile.tile-preview:focus .tile-url,
+.is-tile-orientation-bottom.is-tile-url-show .tile.tile-preview:hover .tile-url {
+  bottom: 0;
+}
+
+.is-tile-edit.is-tile-orientation-top .tile.tile-preview .tile-back,
+.is-tile-edit.is-tile-orientation-top .tile.tile-preview:focus .tile-back,
+.is-tile-edit.is-tile-orientation-top .tile.tile-preview:focus-within .tile-back,
+.is-tile-edit.is-tile-orientation-top .tile.tile-preview:hover .tile-back {
+  clip-path: polygon(0 0, 100% 0, 100% calc((var(--tile-clip-padding) * 1em)), 0 calc((var(--tile-clip-padding) * 1em)));
+}
+
+.is-tile-edit.is-tile-orientation-bottom .tile.tile-preview .tile-back,
+.is-tile-edit.is-tile-orientation-bottom .tile.tile-preview:focus .tile-back,
+.is-tile-edit.is-tile-orientation-bottom .tile.tile-preview:focus-within .tile-back,
+.is-tile-edit.is-tile-orientation-bottom .tile.tile-preview:hover .tile-back {
+  clip-path: polygon(0 calc(100% - (var(--tile-clip-padding) * 1em)), 100% calc(100% - (var(--tile-clip-padding) * 1em)), 100% 100%, 0 100%);
+}
+
+.is-tile-edit.is-tile-orientation-top.is-tile-line-show .tile.tile-preview .tile-back,
+.is-tile-edit.is-tile-orientation-top.is-tile-line-show .tile.tile-preview:focus .tile-back,
+.is-tile-edit.is-tile-orientation-top.is-tile-line-show .tile.tile-preview:focus-within .tile-back,
+.is-tile-edit.is-tile-orientation-top.is-tile-line-show .tile.tile-preview:hover .tile-back {
+  clip-path: polygon(0 0, 100% 0, 100% calc(var(--layout-line-width) + calc(var(--tile-clip-padding) * 1em)), 0 calc(var(--layout-line-width) + calc(var(--tile-clip-padding) * 1em)));
+}
+
+.is-tile-edit.is-tile-orientation-bottom.is-tile-line-show .tile.tile-preview .tile-back,
+.is-tile-edit.is-tile-orientation-bottom.is-tile-line-show .tile.tile-preview:focus .tile-back,
+.is-tile-edit.is-tile-orientation-bottom.is-tile-line-show .tile.tile-preview:focus-within .tile-back,
+.is-tile-edit.is-tile-orientation-bottom.is-tile-line-show .tile.tile-preview:hover .tile-back {
+  clip-path: polygon(0 calc(100% - (var(--layout-line-width) + var(--tile-clip-padding) * 1em)), 100% calc(100% - (var(--layout-line-width) + var(--tile-clip-padding) * 1em)), 100% 100%, 0 100%);
+}
+
+.is-tile-edit.is-tile-orientation-top.is-tile-url-show .tile.tile-preview .tile-back {
+  clip-path: polygon(0 0, 100% 0, 100% calc((var(--tile-clip-padding) * 1em)), 0 calc((var(--tile-clip-padding) * 1em)));
+}
+
+.is-tile-edit.is-tile-orientation-top.is-tile-url-show .tile.tile-preview:focus .tile-back,
+.is-tile-edit.is-tile-orientation-top.is-tile-url-show .tile.tile-preview:focus-within .tile-back,
+.is-tile-edit.is-tile-orientation-top.is-tile-url-show .tile.tile-preview:hover .tile-back {
+  clip-path: polygon(0 0, 100% 0, 100% calc(var(--tile-url-height) + calc(var(--tile-clip-padding) * 1em)), 0 calc(var(--tile-url-height) + calc(var(--tile-clip-padding) * 1em)));
+}
+
+.is-tile-edit.is-tile-orientation-bottom.is-tile-url-show .tile.tile-preview .tile-back {
+  clip-path: polygon(0 calc(100% - (var(--tile-clip-padding) * 1em)), 100% calc(100% - (var(--tile-clip-padding) * 1em)), 100% 100%, 0 100%);
+}
+
+.is-tile-edit.is-tile-orientation-bottom.is-tile-url-show .tile.tile-preview:focus .tile-back,
+.is-tile-edit.is-tile-orientation-bottom.is-tile-url-show .tile.tile-preview:focus-within .tile-back,
+.is-tile-edit.is-tile-orientation-bottom.is-tile-url-show .tile.tile-preview:hover .tile-back {
+  clip-path: polygon(0 calc(100% - (var(--tile-url-height) + var(--tile-clip-padding) * 1em)), 100% calc(100% - (var(--tile-url-height) + var(--tile-clip-padding) * 1em)), 100% 100%, 0 100%);
+}
+
+.is-tile-edit.is-tile-orientation-top.is-tile-url-show.is-tile-line-show .tile.tile-preview .tile-back {
+  clip-path: polygon(0 0, 100% 0, 100% calc(var(--layout-line-width) + calc(var(--tile-clip-padding) * 1em)), 0 calc(var(--layout-line-width) + calc(var(--tile-clip-padding) * 1em)));
+}
+
+.is-tile-edit.is-tile-orientation-top.is-tile-url-show.is-tile-line-show .tile.tile-preview:focus .tile-back,
+.is-tile-edit.is-tile-orientation-top.is-tile-url-show.is-tile-line-show .tile.tile-preview:focus-within .tile-back,
+.is-tile-edit.is-tile-orientation-top.is-tile-url-show.is-tile-line-show .tile.tile-preview:hover .tile-back {
+  clip-path: polygon(0 0, 100% 0, 100% calc(var(--tile-url-height) + calc(var(--tile-clip-padding) * 1em)), 0 calc(var(--tile-url-height) + calc(var(--tile-clip-padding) * 1em)));
+}
+
+.is-tile-edit.is-tile-orientation-bottom.is-tile-url-show.is-tile-line-show .tile.tile-preview .tile-back {
+  clip-path: polygon(0 calc(100% - (var(--layout-line-width) + var(--tile-clip-padding) * 1em)), 100% calc(100% - (var(--layout-line-width) + var(--tile-clip-padding) * 1em)), 100% 100%, 0 100%);
+}
+
+.is-tile-edit.is-tile-orientation-bottom.is-tile-url-show.is-tile-line-show .tile.tile-preview:focus .tile-back,
+.is-tile-edit.is-tile-orientation-bottom.is-tile-url-show.is-tile-line-show .tile.tile-preview:focus-within .tile-back,
+.is-tile-edit.is-tile-orientation-bottom.is-tile-url-show.is-tile-line-show .tile.tile-preview:hover .tile-back {
+  clip-path: polygon(0 calc(100% - (var(--tile-url-height) + var(--tile-clip-padding) * 1em)), 100% calc(100% - (var(--tile-url-height) + var(--tile-clip-padding) * 1em)), 100% 100%, 0 100%);
+}
+
+.is-tile-edit.is-tile-orientation-top .tile.tile-preview .tile-front,
+.is-tile-edit.is-tile-orientation-top .tile.tile-preview:hover .tile-front,
+.is-tile-edit.is-tile-orientation-top .tile.tile-preview:focus .tile-front {
+  border-top-left-radius: calc(var(--theme-radius) * 0.01em);
+  border-top-right-radius: calc(var(--theme-radius) * 0.01em);
+}
+
+.is-tile-edit.is-tile-orientation-bottom .tile.tile-preview .tile-front,
+.is-tile-edit.is-tile-orientation-bottom .tile.tile-preview:hover .tile-front,
+.is-tile-edit.is-tile-orientation-bottom .tile.tile-preview:focus .tile-front {
+  border-bottom-left-radius: calc(var(--theme-radius) * 0.01em);
+  border-bottom-right-radius: calc(var(--theme-radius) * 0.01em);
+}
+
+.is-tile-url-show.is-tile-orientation-top .tile.tile-preview:focus .tile-front,
+.is-tile-url-show.is-tile-orientation-top .tile.tile-preview:focus-within .tile-front,
+.is-tile-url-show.is-tile-orientation-top .tile.tile-preview:hover .tile-front {
+  border-top-left-radius: calc((var(--theme-radius) * 0.25) * 0.01em);
+  border-top-right-radius: calc((var(--theme-radius) * 0.25) * 0.01em);
+}
+
+.is-tile-url-show.is-tile-orientation-bottom .tile.tile-preview:focus .tile-front,
+.is-tile-url-show.is-tile-orientation-bottom .tile.tile-preview:focus-within .tile-front,
+.is-tile-url-show.is-tile-orientation-bottom .tile.tile-preview:hover .tile-front {
+  border-bottom-left-radius: calc((var(--theme-radius) * 0.25) * 0.01em);
+  border-bottom-right-radius: calc((var(--theme-radius) * 0.25) * 0.01em);
+}

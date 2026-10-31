@@ -208,13 +208,13 @@ theme.init = () => {
   theme.font.ui.load();
   theme.background.area.render();
   theme.background.image.render();
-  const bookmarkAccent = state.get.current().theme.accent.rgb;
+  const tileAccent = state.get.current().theme.accent.rgb;
   const html = document.querySelector('html');
-  html.style.setProperty('--bookmark-accent-rgb-r', bookmarkAccent.r);
-  html.style.setProperty('--bookmark-accent-rgb-g', bookmarkAccent.g);
-  html.style.setProperty('--bookmark-accent-rgb-b', bookmarkAccent.b);
-  html.style.setProperty('--bookmark-accent', 'var(--bookmark-accent-rgb-r), var(--bookmark-accent-rgb-g), var(--bookmark-accent-rgb-b)');
-  html.style.setProperty('--bookmark-accent-text', '0, 0%, calc(((((var(--bookmark-accent-rgb-r) * var(--theme-t-r)) + (var(--bookmark-accent-rgb-g) * var(--theme-t-g)) + (var(--bookmark-accent-rgb-b) * var(--theme-t-b))) / 255) - var(--theme-t)) * -10000000%)');
+  html.style.setProperty('--tile-accent-rgb-r', tileAccent.r);
+  html.style.setProperty('--tile-accent-rgb-g', tileAccent.g);
+  html.style.setProperty('--tile-accent-rgb-b', tileAccent.b);
+  html.style.setProperty('--tile-accent', 'var(--tile-accent-rgb-r), var(--tile-accent-rgb-g), var(--tile-accent-rgb-b)');
+  html.style.setProperty('--tile-accent-text', '0, 0%, calc(((((var(--tile-accent-rgb-r) * var(--theme-t-r)) + (var(--tile-accent-rgb-g) * var(--theme-t-g)) + (var(--tile-accent-rgb-b) * var(--theme-t-b))) / 255) - var(--theme-t)) * -10000000%)');
   applyCSSVar([
     'theme.font.display.weight',
     'theme.font.display.style',
@@ -245,18 +245,18 @@ theme.init = () => {
     'theme.header.color.hsl.l',
     'theme.header.color.opacity',
     'theme.header.search.opacity',
-    'theme.bookmark.color.rgb.r',
-    'theme.bookmark.color.rgb.g',
-    'theme.bookmark.color.rgb.b',
-    'theme.bookmark.color.opacity',
-    'theme.bookmark.item.opacity',
+    'theme.tile.color.rgb.r',
+    'theme.tile.color.rgb.g',
+    'theme.tile.color.rgb.b',
+    'theme.tile.color.opacity',
+    'theme.tile.item.opacity',
     'theme.toolbar.opacity'
   ]);
   applyCSSClass([
     'theme.style',
     'theme.background.type',
     'theme.header.color.by',
-    'theme.bookmark.color.by'
+    'theme.tile.color.by'
   ]);
   applyCSSState([
     'theme.layout.divider.size'

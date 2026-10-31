@@ -1,4 +1,4 @@
-export const bookmarkMinMax = {
+export const tileMinMax = {
   display: {
     rotate: { min: -180, max: 180 },
     translate: { x: { min: -300, max: 300 }, y: { min: -300, max: 300 } },

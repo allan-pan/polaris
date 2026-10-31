@@ -1,4 +1,4 @@
-.bookmark-empty {
+.tile-empty {
   background-color: hsla(var(--theme-primary-040), 0.2);
   border-radius: calc(var(--theme-radius) * 0.01em);
   padding: 2em 1em;
@@ -13,11 +13,11 @@
   width: 100%;
 }
 
-.bookmark-empty-headline:not(:last-child) {
+.tile-empty-headline:not(:last-child) {
   margin-bottom: 0;
 }
 
-.bookmark-empty-control {
+.tile-empty-control {
   display: flex;
   flex-direction: row;
   justify-content: center;

@@ -34,7 +34,7 @@ dataSetting.backup = (parent) => {
   });
 
   dataSetting.control.backup.exportHelper = new Control_helperText({
-    text: ['Download a backup of your ' + appName + ' Bookmarks and Settings.']
+    text: ['Download a backup of your ' + appName + ' Tiles and Settings.']
   });
 
   parent.appendChild(

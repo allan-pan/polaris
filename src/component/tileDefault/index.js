@@ -1,4 +1,4 @@
-export const bookmarkDefault = {
+export const tileDefault = {
   url: '',
   display: {
     alignment: 'center-center',

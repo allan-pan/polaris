@@ -1,5 +1,5 @@
 import { state } from '../state';
-import { bookmark } from '../bookmark';
+import { tile } from '../tile';
 
 import { node } from '../../utility/node';
 import { applyCSSVar } from '../../utility/applyCSSVar';
@@ -14,7 +14,7 @@ const layout = {}
 
 layout.element = {
   layout: node('div|class:layout'),
-  bookmark: node('div|class:layout-bookmark'),
+  tile: node('div|class:layout-tile'),
   divider: node('div|class:layout-divider')
 };
 
@@ -57,7 +57,7 @@ layout.area = {
 
     });
 
-    resize.observe(layout.element.bookmark);
+    resize.observe(layout.element.tile);
 
   },
   assemble: () => {
@@ -76,15 +76,15 @@ layout.area = {
 
     };
 
-    if (state.get.current().bookmark.show) {
+    if (state.get.current().tile.show) {
 
-      layout.element.layout.appendChild(layout.element.bookmark);
+      layout.element.layout.appendChild(layout.element.tile);
 
     } else {
 
-      if (layout.element.layout.contains(layout.element.bookmark)) {
+      if (layout.element.layout.contains(layout.element.tile)) {
 
-        layout.element.layout.removeChild(layout.element.bookmark);
+        layout.element.layout.removeChild(layout.element.tile);
 
       };
 
@@ -173,7 +173,7 @@ layout.init = () => {
   applyCSSVar([
     'layout.size',
     'layout.width',
-    'layout.area.bookmark.width',
+    'layout.area.tile.width',
     'layout.padding',
     'layout.gutter'
   ]);
@@ -181,7 +181,7 @@ layout.init = () => {
     'layout.alignment',
     'layout.direction',
     'layout.order',
-    'layout.area.bookmark.justify',
+    'layout.area.tile.justify',
     'layout.scrollbar'
   ]);
   applyCSSState([

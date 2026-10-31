@@ -37,7 +37,7 @@ module.exports = {
     }),
     new CopyPlugin({
       patterns: [{
-        // user editable default settings and bookmarks, loaded at runtime
+        // user editable default settings and tiles, loaded at runtime
         from: './src/defaults.js',
         to: './defaults.js'
       }, {

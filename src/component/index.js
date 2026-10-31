@@ -12,7 +12,7 @@ import { layout } from './layout';
 import { menu } from './menu';
 import { pageLock } from './pageLock';
 import { theme } from './theme';
-import { bookmark } from './bookmark';
+import { tile } from './tile';
 import { toolbar } from './toolbar';
 
 import * as form from './form';
@@ -27,7 +27,7 @@ export const component = {
   menu,
   pageLock,
   theme,
-  bookmark,
+  tile,
   form,
   toolbar,
 };

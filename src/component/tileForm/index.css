@@ -1,0 +1,43 @@
+:root {
+  --tile-form-space: calc((var(--form-space) / 4) * 1em);
+}
+
+.tile-form {
+  display: block;
+}
+
+@media (min-width: 900px) {
+  .tile-form {
+    display: grid;
+    grid-template-columns: 6fr 2fr;
+    gap: var(--tile-form-space);
+    align-items: stretch;
+    min-height: 60vh;
+  }
+}
+
+.tile-form-main {
+  padding-bottom: var(--tile-form-space);
+}
+
+.tile-form .form-inline .form-wrap:last-child {
+  flex-grow: 1;
+}
+
+.tile-form .form-inline {
+  width: 100%;
+}
+
+.tile-form-url > .form-fieldset + .form-fieldset {
+  margin-top: var(--tile-form-space);
+}
+
+.tile-form-aside {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .tile-form-aside {
+    display: block;
+  }
+}

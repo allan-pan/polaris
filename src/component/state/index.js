@@ -9,14 +9,14 @@ state.default = window.nightTabDefaults.state;
 state.option = {
   layout: {
     area: {
-      bookmark: { justify: ['left', 'center', 'right'], align: ['left', 'center', 'right'] }
+      tile: { justify: ['left', 'center', 'right'], align: ['left', 'center', 'right'] }
     },
     alignment: ['top-left', 'top-center', 'top-right', 'center-left', 'center-center', 'center-right', 'bottom-left', 'bottom-center', 'bottom-right'],
     direction: ['horizontal', 'vertical'],
-    order: ['header-bookmark', 'bookmark-header'],
+    order: ['header-tile', 'tile-header'],
     scrollbar: ['auto', 'thin', 'none']
   },
-  bookmark: {
+  tile: {
     item: { justify: ['left', 'center', 'right'] },
     orientation: ['top', 'bottom'],
     style: ['block', 'list']
@@ -28,7 +28,7 @@ state.option = {
   theme: {
     style: ['dark', 'light', 'system'],
     header: { color: { by: ['theme', 'custom'] } },
-    bookmark: { color: { by: ['theme', 'custom'] } },
+    tile: { color: { by: ['theme', 'custom'] } },
     background: { type: ['theme', 'accent', 'color', 'image'] }
   }
 };

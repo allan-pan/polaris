@@ -1,6 +1,6 @@
 import { state } from '../../state';
 import { toolbar } from '../../toolbar';
-import { bookmark } from '../../bookmark';
+import { tile } from '../../tile';
 
 import { Control_hex } from '../../control/hex';
 
@@ -15,7 +15,7 @@ themeSetting.control = {
   background: {}
 };
 
-// Text colour used by bookmark labels and visual text
+// Text colour used by tile labels and visual text
 themeSetting.accent = (parent) => {
 
   themeSetting.control.accent.color = new Control_hex({
@@ -27,10 +27,10 @@ themeSetting.accent = (parent) => {
     action: () => {
       const html = document.querySelector('html');
       const accent = state.get.current().theme.accent.rgb;
-      html.style.setProperty('--bookmark-accent-rgb-r', accent.r);
-      html.style.setProperty('--bookmark-accent-rgb-g', accent.g);
-      html.style.setProperty('--bookmark-accent-rgb-b', accent.b);
-      bookmark.render();
+      html.style.setProperty('--tile-accent-rgb-r', accent.r);
+      html.style.setProperty('--tile-accent-rgb-g', accent.g);
+      html.style.setProperty('--tile-accent-rgb-b', accent.b);
+      tile.render();
       toolbar.current.update.style();
     }
   });
@@ -73,30 +73,30 @@ themeSetting.background = (parent) => {
 
 };
 
-// Bookmarks: the colour of the surface that contains the bookmark tiles
-themeSetting.bookmarks = (parent) => {
+// Tiles: the colour of the surface that contains the tile tiles
+themeSetting.tiles = (parent) => {
 
-  themeSetting.control.bookmarks = {};
+  themeSetting.control.tiles = {};
 
-  themeSetting.control.bookmarks.color = new Control_hex({
+  themeSetting.control.tiles.color = new Control_hex({
     object: state.get.current(),
-    path: 'theme.bookmark.color',
-    id: 'theme-bookmark-color',
-    labelText: 'Bookmark island colour',
-    defaultValue: state.get.default().theme.bookmark.color.rgb,
+    path: 'theme.tile.color',
+    id: 'theme-tile-color',
+    labelText: 'Tile island colour',
+    defaultValue: state.get.default().theme.tile.color.rgb,
     action: () => {
       applyCSSVar([
-        'theme.bookmark.color.rgb.r',
-        'theme.bookmark.color.rgb.g',
-        'theme.bookmark.color.rgb.b'
+        'theme.tile.color.rgb.r',
+        'theme.tile.color.rgb.g',
+        'theme.tile.color.rgb.b'
       ]);
-      applyCSSClass('theme.bookmark.color.by');
+      applyCSSClass('theme.tile.color.by');
     }
   });
 
   parent.appendChild(
     node('div', [
-      themeSetting.control.bookmarks.color.wrap()
+      themeSetting.control.tiles.color.wrap()
     ])
   );
 
@@ -105,7 +105,7 @@ themeSetting.bookmarks = (parent) => {
 themeSetting.theming = (parent) => {
   themeSetting.background(parent);
   parent.appendChild(node('hr'));
-  themeSetting.bookmarks(parent);
+  themeSetting.tiles(parent);
   parent.appendChild(node('hr'));
   themeSetting.accent(parent);
 };

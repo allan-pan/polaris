@@ -1,17 +1,17 @@
 import { state } from '../state';
-import { bookmark } from '../bookmark';
+import { tile } from '../tile';
 import { appName } from '../appName';
 
 import { dateTime } from '../../utility/dateTime';
 
 const data = {};
 
-// the current settings and bookmarks, in the same format as a backup file
+// the current settings and tiles, in the same format as a backup file
 data.snapshot = () => {
   return {
     [appName]: true,
     state: state.get.current(),
-    bookmark: bookmark.all
+    tile: tile.all
   };
 };
 

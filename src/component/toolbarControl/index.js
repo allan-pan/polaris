@@ -1,6 +1,6 @@
 import { state } from '../state';
 import { menu } from '../menu';
-import { bookmark } from '../bookmark';
+import { tile } from '../tile';
 import { theme } from '../theme';
 
 import * as form from '../form';
@@ -39,31 +39,31 @@ export const ToolbarControl = function() {
       action: () => {
         const html = document.querySelector('html');
         const accent = state.get.current().theme.accent.rgb;
-        html.style.setProperty('--bookmark-accent-rgb-r', accent.r);
-        html.style.setProperty('--bookmark-accent-rgb-g', accent.g);
-        html.style.setProperty('--bookmark-accent-rgb-b', accent.b);
-        bookmark.render();
+        html.style.setProperty('--tile-accent-rgb-r', accent.r);
+        html.style.setProperty('--tile-accent-rgb-g', accent.g);
+        html.style.setProperty('--tile-accent-rgb-b', accent.b);
+        tile.render();
         this.update.style();
       }
     }),
     add: new Button({
-      text: 'Add a new Bookmark',
+      text: 'Add a new Tile',
       srOnly: true,
       iconName: 'add',
       classList: ['toolbar-item'],
       style: ['line'],
       func: () => {
-        bookmark.add.render();
+        tile.add.render();
       }
     }),
     edit: new Button({
-      text: 'Enter edit bookmark mode',
+      text: 'Enter edit tile mode',
       srOnly: true,
       iconName: 'edit',
       classList: ['toolbar-item'],
       style: ['line'],
       func: () => {
-        bookmark.edit.toggle();
+        tile.edit.toggle();
             this.update.edit();
       }
     }),
@@ -234,7 +234,7 @@ export const ToolbarControl = function() {
 
   this.update.edit = () => {
 
-    if (state.get.current().bookmark.edit) {
+    if (state.get.current().tile.edit) {
 
       this.control.button.edit.active();
 

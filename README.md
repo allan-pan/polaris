@@ -25,6 +25,8 @@
    - Open a new tab
    - Settings → `Home and startup` → `Homepage` → `New windows` → `Custom URLs...` → `Replace with current open pages`
 
+5. Set as Firefox startup page
+   - Set about:config flag `browser.startup.homepage` to `moz-extension://EXTENSION-ID/index.html`
 
 ## Credit
    Adapted from [nightTab](https://github.com/zombieFox/nightTab)  

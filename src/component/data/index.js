@@ -86,6 +86,44 @@ data.export = () => {
 
 };
 
+const isPlainObject = (value) => {
+  return value !== null && typeof value === 'object' && !Array.isArray(value);
+};
+
+
+const applyBackup = (defaults, backup) => {
+  const result = {};
+
+  Object.keys(defaults).forEach((key) => {
+    const value = backup[key];
+
+    if (isPlainObject(defaults[key])) {
+      result[key] = applyBackup(defaults[key], isPlainObject(value) ? value : {});
+    } else {
+      result[key] = (value === undefined || typeof value !== typeof defaults[key]) ? defaults[key] : value;
+    };
+  });
+
+  return result;
+};
+
+
+data.import = (text) => {
+
+  const backup = JSON.parse(text);
+
+  if (!isPlainObject(backup) || backup[appName] !== true || !isPlainObject(backup.state) || !Array.isArray(backup.tile)) {
+    throw new Error('This file is not a ' + appName + ' backup.');
+  };
+
+  data.set(storageKey, JSON.stringify({
+    [appName]: true,
+    state: applyBackup(state.get.default(), backup.state),
+    tile: backup.tile
+  }));
+
+};
+
 data.init = () => {
   const stored = data.load();
 

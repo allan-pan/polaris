@@ -5,7 +5,6 @@ import { number } from './number';
 import { radio } from './radio';
 import { range } from './range';
 import { text } from './text';
-import { textarea } from './textarea';
 import { inputButton } from './inputButton';
 import { select } from './select';
 
@@ -19,7 +18,6 @@ export {
   radio,
   range,
   text,
-  textarea,
   inputButton,
   select
 };

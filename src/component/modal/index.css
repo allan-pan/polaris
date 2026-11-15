@@ -49,11 +49,6 @@
   gap: calc((var(--modal-space) / 4) * 1em);
 }
 
-.modal-body {
-  border-radius: calc(var(--theme-radius) * 0.01em) calc(var(--theme-radius) * 0.01em) 0 0;
-  position: relative;
-}
-
 .modal-heading {
   overflow: hidden;
 }
@@ -65,14 +60,6 @@
 }
 
 .modal-heading-text:focus {
-  outline: none;
-}
-
-.modal-container {
-  max-width: 100%;
-}
-
-.modal-container:focus {
   outline: none;
 }
 

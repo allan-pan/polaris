@@ -6,7 +6,6 @@
 }
 
 :root {
-  --button-border: var(--theme-primary-030);
   --button-border-focus-hover: var(--theme-primary-050);
   --button-border-active: var(--theme-accent);
   --button-border-disabled: var(--theme-primary-010);
@@ -23,7 +22,6 @@
   --button-link-text: var(--theme-primary-text-010);
   --button-link-text-focus-hover: var(--theme-primary-text-010);
   --button-link-text-active: var(--theme-primary-text-010);
-  --button-link-text-disabled: var(--theme-primary-030);
 }
 
 button,
@@ -189,10 +187,6 @@ button .icon,
 
 .button-large {
   font-size: 1.2em;
-}
-
-.button-extra-large {
-  font-size: 1.5em;
 }
 
 .button-block {

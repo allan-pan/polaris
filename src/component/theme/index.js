@@ -140,13 +140,7 @@ theme.background = {
     type: {
       theme: node('div|class:theme-background-type theme-background-type-theme'),
       accent: node('div|class:theme-background-type theme-background-type-accent'),
-      color: node('div|class:theme-background-type theme-background-type-color'),
-      image: {
-        imageElement: node('div|class:theme-background-type theme-background-type-image'),
-        wrap: node('div|class:theme-background-type-image-wrap'),
-        accent: node('div|class:theme-background-type-image-accent'),
-        vignette: node('div|class:theme-background-type-image-vignette')
-      },
+      color: node('div|class:theme-background-type theme-background-type-color')
     }
   }
 };
@@ -154,26 +148,9 @@ theme.background = {
 theme.background.area = {
   render: () => {
 
-    const backgroundElement = node('div|class:background');
-
     state.get.option().theme.background.type.forEach((item, i) => {
 
-      switch (item) {
-
-        case 'image':
-
-          theme.background.element.type.image.imageElement.appendChild(theme.background.element.type.image.wrap);
-          theme.background.element.type.image.imageElement.appendChild(theme.background.element.type.image.accent);
-          theme.background.element.type.image.imageElement.appendChild(theme.background.element.type.image.vignette);
-          theme.background.element.background.appendChild(theme.background.element.type.image.imageElement);
-
-          break;
-
-        default:
-
-          theme.background.element.background.appendChild(theme.background.element.type[item]);
-
-      };
+      theme.background.element.background.appendChild(theme.background.element.type[item]);
 
     });
 
@@ -193,7 +170,6 @@ theme.init = () => {
   html.style.setProperty('--tile-accent-rgb-g', tileAccent.g);
   html.style.setProperty('--tile-accent-rgb-b', tileAccent.b);
   html.style.setProperty('--tile-accent', 'var(--tile-accent-rgb-r), var(--tile-accent-rgb-g), var(--tile-accent-rgb-b)');
-  html.style.setProperty('--tile-accent-text', '0, 0%, calc(((((var(--tile-accent-rgb-r) * var(--theme-t-r)) + (var(--tile-accent-rgb-g) * var(--theme-t-g)) + (var(--tile-accent-rgb-b) * var(--theme-t-b))) / 255) - var(--theme-t)) * -10000000%)');
   applyCSSVar([
     'theme.font.display.weight',
     'theme.font.display.style',
@@ -208,14 +184,6 @@ theme.init = () => {
     'theme.shade.opacity',
     'theme.shade.blur',
     'theme.layout.divider.size',
-    'theme.header.color.rgb.r',
-    'theme.header.color.rgb.g',
-    'theme.header.color.rgb.b',
-    'theme.header.color.hsl.h',
-    'theme.header.color.hsl.s',
-    'theme.header.color.hsl.l',
-    'theme.header.color.opacity',
-    'theme.header.search.opacity',
     'theme.tile.color.rgb.r',
     'theme.tile.color.rgb.g',
     'theme.tile.color.rgb.b',
@@ -224,9 +192,7 @@ theme.init = () => {
     'theme.toolbar.opacity'
   ]);
   applyCSSClass([
-    'theme.style',
     'theme.background.type',
-    'theme.header.color.by',
     'theme.tile.color.by'
   ]);
   applyCSSState([

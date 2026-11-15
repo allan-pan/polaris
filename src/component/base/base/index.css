@@ -34,32 +34,6 @@ body {
   align-items: center;
 }
 
-html.is-theme-style-dark,
-.is-theme-style-dark body,
-html.is-theme-style-light,
-.is-theme-style-light body {
-  background-color: hsl(var(--theme-primary-010));
-  color: hsl(var(--theme-primary-text-010));
-}
-
-@media (prefers-color-scheme: light) {
-
-  html.is-theme-style-system,
-  .is-theme-style-system body {
-    background-color: hsl(var(--theme-primary-010));
-    color: hsl(var(--theme-primary-text-010));
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-
-  html.is-theme-style-system,
-  .is-theme-style-system body {
-    background-color: hsl(var(--theme-primary-010));
-    color: hsl(var(--theme-primary-text-010));
-  }
-}
-
 html.is-theme-background-type-theme,
 .is-theme-background-type-theme body {
   background-color: hsl(var(--theme-background-theme));

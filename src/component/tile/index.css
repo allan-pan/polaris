@@ -44,36 +44,28 @@
   border-radius: calc(var(--theme-radius) * 0.01em);
 }
 
-.is-layout-order-header-tile.is-layout-direction-vertical.is-theme-layout-divider-size.is-theme-tile-color-by-custom .tile-area,
-
-.is-layout-order-header-tile.is-layout-direction-vertical.is-theme-tile-color-by-custom.is-theme-header-color-by-custom .tile-area {
+.is-layout-order-header-tile.is-layout-direction-vertical.is-theme-layout-divider-size.is-theme-tile-color-by-custom .tile-area {
   border-top-left-radius: 0;
   border-top-right-radius: 0;
   border-bottom-left-radius: calc(var(--theme-radius) * 0.01em);
   border-bottom-right-radius: calc(var(--theme-radius) * 0.01em);
 }
 
-.is-layout-order-tile-header.is-layout-direction-vertical.is-theme-layout-divider-size.is-theme-tile-color-by-custom .tile-area,
-
-.is-layout-order-tile-header.is-layout-direction-vertical.is-theme-tile-color-by-custom.is-theme-header-color-by-custom .tile-area {
+.is-layout-order-tile-header.is-layout-direction-vertical.is-theme-layout-divider-size.is-theme-tile-color-by-custom .tile-area {
   border-top-left-radius: calc(var(--theme-radius) * 0.01em);
   border-top-right-radius: calc(var(--theme-radius) * 0.01em);
   border-bottom-left-radius: 0;
   border-bottom-right-radius: 0;
 }
 
-.is-layout-order-header-tile.is-layout-direction-horizontal.is-theme-layout-divider-size.is-theme-tile-color-by-custom .tile-area,
-
-.is-layout-order-header-tile.is-layout-direction-horizontal.is-theme-tile-color-by-custom.is-theme-header-color-by-custom .tile-area {
+.is-layout-order-header-tile.is-layout-direction-horizontal.is-theme-layout-divider-size.is-theme-tile-color-by-custom .tile-area {
   border-top-left-radius: 0;
   border-top-right-radius: calc(var(--theme-radius) * 0.01em);
   border-bottom-left-radius: 0;
   border-bottom-right-radius: calc(var(--theme-radius) * 0.01em);
 }
 
-.is-layout-order-tile-header.is-layout-direction-horizontal.is-theme-layout-divider-size.is-theme-tile-color-by-custom .tile-area,
-
-.is-layout-order-tile-header.is-layout-direction-horizontal.is-theme-tile-color-by-custom.is-theme-header-color-by-custom .tile-area {
+.is-layout-order-tile-header.is-layout-direction-horizontal.is-theme-layout-divider-size.is-theme-tile-color-by-custom .tile-area {
   border-top-left-radius: calc(var(--theme-radius) * 0.01em);
   border-top-right-radius: 0;
   border-bottom-left-radius: calc(var(--theme-radius) * 0.01em);
@@ -358,202 +350,6 @@
 
 .is-tile-alignment-bottom-right .tile-display-wrap {
   justify-content: flex-end;
-  align-items: flex-end;
-}
-
-.is-tile-direction-horizontal.is-tile-order-visual-name .tile-display {
-  flex-direction: row;
-}
-
-.is-tile-direction-horizontal.is-tile-order-name-visual .tile-display {
-  flex-direction: row-reverse;
-}
-
-.is-tile-direction-vertical.is-tile-order-visual-name .tile-display {
-  flex-direction: column;
-}
-
-.is-tile-direction-vertical.is-tile-order-name-visual .tile-display {
-  flex-direction: column-reverse;
-}
-
-.is-tile-direction-vertical.is-tile-order-visual-name.is-tile-alignment-top-left .tile-display {
-  justify-content: flex-start;
-  align-items: flex-start;
-}
-
-.is-tile-direction-vertical.is-tile-order-visual-name.is-tile-alignment-top-center .tile-display {
-  justify-content: flex-start;
-  align-items: center;
-}
-
-.is-tile-direction-vertical.is-tile-order-visual-name.is-tile-alignment-top-right .tile-display {
-  justify-content: flex-start;
-  align-items: flex-end;
-}
-
-.is-tile-direction-vertical.is-tile-order-visual-name.is-tile-alignment-center-left .tile-display {
-  justify-content: center;
-  align-items: flex-start;
-}
-
-.is-tile-direction-vertical.is-tile-order-visual-name.is-tile-alignment-center-center .tile-display {
-  justify-content: center;
-  align-items: center;
-}
-
-.is-tile-direction-vertical.is-tile-order-visual-name.is-tile-alignment-center-right .tile-display {
-  justify-content: center;
-  align-items: flex-end;
-}
-
-.is-tile-direction-vertical.is-tile-order-visual-name.is-tile-alignment-bottom-left .tile-display {
-  justify-content: flex-end;
-  align-items: flex-start;
-}
-
-.is-tile-direction-vertical.is-tile-order-visual-name.is-tile-alignment-bottom-center .tile-display {
-  justify-content: flex-end;
-  align-items: center;
-}
-
-.is-tile-direction-vertical.is-tile-order-visual-name.is-tile-alignment-bottom-right .tile-display {
-  justify-content: flex-end;
-  align-items: flex-end;
-}
-
-.is-tile-direction-vertical.is-tile-order-name-visual.is-tile-alignment-top-left .tile-display {
-  justify-content: flex-end;
-  align-items: flex-start;
-}
-
-.is-tile-direction-vertical.is-tile-order-name-visual.is-tile-alignment-top-center .tile-display {
-  justify-content: flex-end;
-  align-items: center;
-}
-
-.is-tile-direction-vertical.is-tile-order-name-visual.is-tile-alignment-top-right .tile-display {
-  justify-content: flex-end;
-  align-items: flex-end;
-}
-
-.is-tile-direction-vertical.is-tile-order-name-visual.is-tile-alignment-center-left .tile-display {
-  justify-content: center;
-  align-items: flex-start;
-}
-
-.is-tile-direction-vertical.is-tile-order-name-visual.is-tile-alignment-center-center .tile-display {
-  justify-content: center;
-  align-items: center;
-}
-
-.is-tile-direction-vertical.is-tile-order-name-visual.is-tile-alignment-center-right .tile-display {
-  justify-content: center;
-  align-items: flex-end;
-}
-
-.is-tile-direction-vertical.is-tile-order-name-visual.is-tile-alignment-bottom-left .tile-display {
-  justify-content: flex-start;
-  align-items: flex-start;
-}
-
-.is-tile-direction-vertical.is-tile-order-name-visual.is-tile-alignment-bottom-center .tile-display {
-  justify-content: flex-start;
-  align-items: center;
-}
-
-.is-tile-direction-vertical.is-tile-order-name-visual.is-tile-alignment-bottom-right .tile-display {
-  justify-content: flex-start;
-  align-items: flex-end;
-}
-
-.is-tile-direction-horizontal.is-tile-order-visual-name.is-tile-alignment-top-left .tile-display {
-  justify-content: flex-start;
-  align-items: flex-start;
-}
-
-.is-tile-direction-horizontal.is-tile-order-visual-name.is-tile-alignment-top-center .tile-display {
-  justify-content: center;
-  align-items: flex-start;
-}
-
-.is-tile-direction-horizontal.is-tile-order-visual-name.is-tile-alignment-top-right .tile-display {
-  justify-content: flex-end;
-  align-items: flex-start;
-}
-
-.is-tile-direction-horizontal.is-tile-order-visual-name.is-tile-alignment-center-left .tile-display {
-  justify-content: flex-start;
-  align-items: center;
-}
-
-.is-tile-direction-horizontal.is-tile-order-visual-name.is-tile-alignment-center-center .tile-display {
-  justify-content: center;
-  align-items: center;
-}
-
-.is-tile-direction-horizontal.is-tile-order-visual-name.is-tile-alignment-center-right .tile-display {
-  justify-content: flex-end;
-  align-items: center;
-}
-
-.is-tile-direction-horizontal.is-tile-order-visual-name.is-tile-alignment-bottom-left .tile-display {
-  justify-content: flex-start;
-  align-items: flex-end;
-}
-
-.is-tile-direction-horizontal.is-tile-order-visual-name.is-tile-alignment-bottom-center .tile-display {
-  justify-content: center;
-  align-items: flex-end;
-}
-
-.is-tile-direction-horizontal.is-tile-order-visual-name.is-tile-alignment-bottom-right .tile-display {
-  justify-content: flex-end;
-  align-items: flex-end;
-}
-
-.is-tile-direction-horizontal.is-tile-order-name-visual.is-tile-alignment-top-left .tile-display {
-  justify-content: flex-end;
-  align-items: flex-start;
-}
-
-.is-tile-direction-horizontal.is-tile-order-name-visual.is-tile-alignment-top-center .tile-display {
-  justify-content: center;
-  align-items: flex-start;
-}
-
-.is-tile-direction-horizontal.is-tile-order-name-visual.is-tile-alignment-top-right .tile-display {
-  justify-content: flex-start;
-  align-items: flex-start;
-}
-
-.is-tile-direction-horizontal.is-tile-order-name-visual.is-tile-alignment-center-left .tile-display {
-  justify-content: flex-end;
-  align-items: center;
-}
-
-.is-tile-direction-horizontal.is-tile-order-name-visual.is-tile-alignment-center-center .tile-display {
-  justify-content: center;
-  align-items: center;
-}
-
-.is-tile-direction-horizontal.is-tile-order-name-visual.is-tile-alignment-center-right .tile-display {
-  justify-content: flex-start;
-  align-items: center;
-}
-
-.is-tile-direction-horizontal.is-tile-order-name-visual.is-tile-alignment-bottom-left .tile-display {
-  justify-content: flex-end;
-  align-items: flex-end;
-}
-
-.is-tile-direction-horizontal.is-tile-order-name-visual.is-tile-alignment-bottom-center .tile-display {
-  justify-content: center;
-  align-items: flex-end;
-}
-
-.is-tile-direction-horizontal.is-tile-order-name-visual.is-tile-alignment-bottom-right .tile-display {
-  justify-content: flex-start;
   align-items: flex-end;
 }
 

@@ -17,7 +17,6 @@
 :root {
   --form-icon: var(--theme-primary-060);
   --form-icon-hover: var(--theme-primary-040);
-  --form-icon-focus: var(--theme-primary-040);
   --form-icon-active: var(--theme-primary-text-010);
   --form-icon-checked: var(--theme-primary-text-010);
   --form-icon-disabled: var(--theme-primary-020);

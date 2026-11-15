@@ -1,4 +1,3 @@
-import { data } from '../data';
 import { themeSetting } from './themeSetting';
 import { dataSetting } from './dataSetting';
 

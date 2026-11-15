@@ -35,23 +35,6 @@
   position: relative;
 }
 
-.collapse-toggle .icon {
-  transition: transform var(--layout-transition-fast);
-}
-
-.collapse-toggle.is-collapsed .icon {
-  transform: rotate(180deg);
-}
-
 .collapse-spacer hr:first-child {
   margin-top: var(--wrap-space);
 }
-
-/* debug */
-/* .collapse {
-  outline: 1px dotted blue;
-}
-
-.collapse-area {
-  outline: 1px solid red;
-} */

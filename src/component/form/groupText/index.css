@@ -61,10 +61,6 @@
   justify-content: flex-start;
 }
 
-.form-group-text-right {
-  justify-content: flex-end;
-}
-
 .form-group-text-borderless {
   padding: 0;
   border-width: 0;

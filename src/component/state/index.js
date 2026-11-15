@@ -26,10 +26,8 @@ state.option = {
     position: ['top-left', 'top-right', 'bottom-right', 'bottom-left']
   },
   theme: {
-    style: ['dark', 'light', 'system'],
-    header: { color: { by: ['theme', 'custom'] } },
     tile: { color: { by: ['theme', 'custom'] } },
-    background: { type: ['theme', 'accent', 'color', 'image'] }
+    background: { type: ['theme', 'accent', 'color'] }
   }
 };
 

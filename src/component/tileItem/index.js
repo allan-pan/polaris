@@ -254,8 +254,6 @@ const TileItem = function({
 
       this.element.tile.style.setProperty('--tile-accent', 'var(--tile-accent-rgb-r), var(--tile-accent-rgb-g), var(--tile-accent-rgb-b)');
 
-      this.element.tile.style.setProperty('--tile-accent-text', '0, 0%, calc(((((var(--tile-accent-rgb-r) * var(--theme-t-r)) + (var(--tile-accent-rgb-g) * var(--theme-t-g)) + (var(--tile-accent-rgb-b) * var(--theme-t-b))) / 255) - var(--theme-t)) * -10000000%)');
-
       this.element.tile.style.setProperty('--tile-display-visual-color', 'var(--tile-accent)');
 
     };
@@ -267,12 +265,6 @@ const TileItem = function({
       this.element.tile.style.setProperty('--theme-color-g', tileData.link.color.rgb.g);
 
       this.element.tile.style.setProperty('--theme-color-b', tileData.link.color.rgb.b);
-
-      this.element.tile.style.setProperty('--theme-color-h', tileData.link.color.hsl.h);
-
-      this.element.tile.style.setProperty('--theme-color-s', tileData.link.color.hsl.s);
-
-      this.element.tile.style.setProperty('--theme-color-l', tileData.link.color.hsl.l);
 
       this.element.tile.style.setProperty('--theme-color', tileData.link.color.hsl.h + ', ' + tileData.link.color.hsl.s + '%, ' + tileData.link.color.hsl.l + '%');
 

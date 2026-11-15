@@ -1,7 +1,5 @@
 import { node } from '../../../../utility/node';
 
-import './index.css';
-
 export const file = ({
   id = false,
   classList = [],

@@ -1,7 +1,5 @@
 :root {
   --menu-background: var(--theme-primary-010);
-  --menu-text: var(--theme-primary-text-010);
-  --menu-edge-opacity: 20;
 }
 
 .menu {
@@ -60,11 +58,6 @@
   transition: background-color var(--layout-transition-extra-fast), box-shadow var(--layout-transition-extra-fast);
 }
 
-.is-edge .menu-area {
-  background-color: hsla(var(--menu-background), calc(var(--menu-edge-opacity) / 100));
-  /* backdrop-filter: blur(0.5em); */
-}
-
 @media (min-width: 700px) {
   .menu-area {
     max-height: 100%;
@@ -77,8 +70,4 @@
 
 .menu.is-transparent .menu-area {
   pointer-events: none;
-}
-
-.menu-list {
-  display: none;
 }

@@ -3,11 +3,6 @@
   --form-grid-background-hover: var(--theme-primary-020);
   --form-grid-background-focus: var(--theme-primary-020);
   --form-grid-background-disabled: var(--theme-primary-010);
-  --form-grid-border: var(--theme-primary-030);
-  --form-grid-border-hover-focus: var(--theme-primary-030);
-  --form-grid-border-active: var(--theme-accent);
-  --form-grid-border-checked: var(--theme-accent);
-  --form-grid-border-disabled: var(--theme-primary-010);
 }
 
 .form-grid {

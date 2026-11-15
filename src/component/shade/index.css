@@ -15,8 +15,3 @@
 .shade.is-transparent {
   pointer-events: none;
 }
-
-.is-edge .shade {
-  background-color: rgba(var(--theme-accent), calc(var(--theme-shade-opacity) / 500));
-  backdrop-filter: blur(0);
-}

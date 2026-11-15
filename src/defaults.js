@@ -2,10 +2,6 @@ window.polarisDefaults = {
   "state": {
     "layout": {
       "area": {
-        "header": {
-          "width": 100,
-          "justify": "center"
-        },
         "tile": {
           "width": 89,
           "justify": "center"
@@ -63,16 +59,6 @@ window.polarisDefaults = {
     },
     "theme": {
       "color": {
-        "range": {
-          "primary": {
-            "h": 214,
-            "s": 14
-          }
-        },
-        "contrast": {
-          "start": 7,
-          "end": 45
-        },
         "shades": 14
       },
       "accent": {
@@ -102,19 +88,6 @@ window.polarisDefaults = {
             "g": 30,
             "b": 46
           }
-        },
-        "image": {
-          "url": "",
-          "blur": 0,
-          "grayscale": 0,
-          "scale": 100,
-          "accent": 0,
-          "opacity": 100,
-          "vignette": {
-            "opacity": 0,
-            "start": 100,
-            "end": 0
-          }
         }
       },
       "opacity": {
@@ -123,25 +96,6 @@ window.polarisDefaults = {
       "layout": {
         "divider": {
           "size": 0
-        }
-      },
-      "header": {
-        "color": {
-          "by": "theme",
-          "opacity": 100,
-          "hsl": {
-            "h": 0,
-            "s": 0,
-            "l": 0
-          },
-          "rgb": {
-            "r": 0,
-            "g": 0,
-            "b": 0
-          }
-        },
-        "search": {
-          "opacity": 0
         }
       },
       "tile": {
@@ -155,23 +109,17 @@ window.polarisDefaults = {
           }
         },
         "item": {
-          "border": 0,
           "opacity": 100
         }
       },
       "toolbar": {
         "opacity": 0
       },
-      "style": "dark",
       "radius": 40,
       "shadow": 0,
       "shade": {
         "opacity": 0,
         "blur": 0
-      },
-      "custom": {
-        "all": [],
-        "edit": false
       }
     },
     "modal": false,
@@ -224,7 +172,6 @@ window.polarisDefaults = {
           "url": ""
         }
       },
-      "border": 0,
       "shape": {
         "wide": false,
         "tall": true
@@ -276,7 +223,6 @@ window.polarisDefaults = {
           "url": ""
         }
       },
-      "border": 0,
       "shape": {
         "wide": false,
         "tall": true
@@ -328,7 +274,6 @@ window.polarisDefaults = {
           "url": ""
         }
       },
-      "border": 0,
       "shape": {
         "wide": false,
         "tall": true
@@ -380,7 +325,6 @@ window.polarisDefaults = {
           "url": ""
         }
       },
-      "border": 0,
       "shape": {
         "wide": false,
         "tall": true
@@ -432,7 +376,6 @@ window.polarisDefaults = {
           "url": ""
         }
       },
-      "border": 0,
       "shape": {
         "wide": false,
         "tall": true
@@ -484,7 +427,6 @@ window.polarisDefaults = {
           "url": ""
         }
       },
-      "border": 0,
       "shape": {
         "wide": false,
         "tall": true
@@ -536,7 +478,6 @@ window.polarisDefaults = {
           "url": ""
         }
       },
-      "border": 0,
       "shape": {
         "wide": false,
         "tall": true
@@ -588,7 +529,6 @@ window.polarisDefaults = {
           "url": ""
         }
       },
-      "border": 0,
       "shape": {
         "wide": false,
         "tall": true
@@ -640,7 +580,6 @@ window.polarisDefaults = {
           "url": ""
         }
       },
-      "border": 0,
       "shape": {
         "wide": false,
         "tall": true
@@ -692,7 +631,6 @@ window.polarisDefaults = {
           "url": ""
         }
       },
-      "border": 0,
       "shape": {
         "wide": false,
         "tall": true
@@ -744,7 +682,6 @@ window.polarisDefaults = {
           "url": ""
         }
       },
-      "border": 0,
       "shape": {
         "wide": false,
         "tall": true

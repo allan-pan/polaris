@@ -57,18 +57,6 @@
   transition-delay: 0s;
 }
 
-.is-toolbar-location-header.is-header-item-justify-left .toolbar {
-  justify-content: flex-start;
-}
-
-.is-toolbar-location-header.is-header-item-justify-center .toolbar {
-  justify-content: center;
-}
-
-.is-toolbar-location-header.is-header-item-justify-right .toolbar {
-  justify-content: flex-end;
-}
-
 .is-toolbar-opacity-low .toolbar {
   --button-text: var(--theme-primary-text-010);
   --button-text-focus-hover: var(--theme-primary-text-010);

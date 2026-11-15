@@ -1,6 +1,5 @@
 :root {
   --tab-size: 8;
-  --tab-space: calc((var(--tab-size) / 4) * 1em);
   --tab-indicator-top: 0;
   --tab-indicator-left: 0;
   --tab-indicator-width: 0;

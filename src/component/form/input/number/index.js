@@ -1,7 +1,5 @@
 import { node } from '../../../../utility/node';
 
-import './index.css';
-
 export const number = ({
   id = false,
   min = 0,

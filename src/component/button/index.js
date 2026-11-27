@@ -1,153 +1,63 @@
 import { icon } from '../icon';
+import { formWrap } from '../form/layout';
 
-import * as form from '../form';
-
-import { node } from '../../utility/node';
+import { el, setModifierClasses } from '../../utility/el';
 
 import './index.css';
 
-export const Button = function({
-  text = 'Button',
+const BUTTON_STYLE_CLASSES = {
+  link: 'button-link',
+  line: 'button-line'
+};
+
+export const createButton = ({
+  text,
   srOnly = false,
-  iconName = false,
-  iconPosition = false,
+  iconName,
   block = false,
-  size = false,
+  size,
   style = [],
-  title = false,
+  title,
   classList = [],
-  func = false
-} = {}) {
+  onClick
+} = {}) => {
+  const classes = ['button'];
+  if (block) classes.push('button-block');
+  if (size === 'small') classes.push('button-small');
+  classes.push(...classList);
 
-  this.button = node('button|class:button,tabindex:1,type:button');
-
-  if (text) {
-    const buttonText = node('span:' + text + '|class:button-text');
-
-    if (srOnly) {
-      buttonText.classList.add('sr-only');
-    };
-
-    this.button.appendChild(buttonText);
-  };
-
+  const children = [];
   if (iconName) {
+    children.push(icon.render(iconName));
+  }
+  if (text) {
+    children.push(el('span', {
+      className: srOnly ? 'button-text sr-only' : 'button-text',
+      text
+    }));
+  }
 
-    switch (iconPosition) {
+  const element = el('button', {
+    classList: classes,
+    attrs: {
+      type: 'button',
+      title
+    },
+    on: onClick ? { click: () => onClick() } : undefined
+  }, children);
 
-      case 'right':
-        this.button.append(icon.render(iconName));
-        break;
+  const updateStyle = (styles) => setModifierClasses(element, BUTTON_STYLE_CLASSES, styles);
+  updateStyle(style);
 
-      default:
-      case 'left':
-        this.button.prepend(icon.render(iconName));
-        break;
-
-    };
-
+  return {
+    element,
+    updateStyle,
+    setDisabled: (disabled) => {
+      element.disabled = Boolean(disabled);
+    },
+    setActive: (active) => {
+      element.classList.toggle('active', Boolean(active));
+    },
+    wrap: () => formWrap([element])
   };
-
-  if (block) {
-    this.button.classList.add('button-block');
-  };
-
-  switch (size) {
-    case 'small':
-      this.button.classList.add('button-small');
-      break;
-
-    case 'large':
-      this.button.classList.add('button-large');
-      break;
-  };
-
-  if (title) {
-    this.button.setAttribute('title', title);
-  };
-
-  if (classList.length > 0) {
-    classList.forEach((item, i) => {
-      this.button.classList.add(item);
-    });
-  };
-
-  if (func) {
-    this.button.addEventListener('click', (event) => {
-      func();
-    });
-  };
-
-  this.style = {};
-
-  this.style.add = (style) => {
-
-    if (style) {
-
-      if (style.length > 0) {
-        style.forEach((item, i) => {
-          switch (item) {
-            case 'link':
-              this.button.classList.add('button-link');
-              break;
-
-            case 'line':
-              this.button.classList.add('button-line');
-              break;
-
-            case 'ring':
-              this.button.classList.add('button-ring');
-              break;
-          };
-        });
-      };
-
-    };
-
-  };
-
-  this.style.remove = () => {
-
-    this.button.classList.remove('button-link');
-
-    this.button.classList.remove('button-line');
-
-    this.button.classList.remove('button-ring');
-
-  };
-
-  this.style.update = (style) => {
-
-    this.style.remove();
-
-    this.style.add(style);
-
-  };
-
-  this.style.add(style);
-
-  this.disable = () => {
-    this.button.disabled = true;
-  };
-
-  this.enable = () => {
-    this.button.disabled = false;
-  };
-
-  this.deactive = () => {
-    this.button.classList.remove('active');
-  };
-
-  this.active = () => {
-    this.button.classList.add('active');
-  };
-
-  this.wrap = () => {
-    return form.wrap({
-      children: [
-        this.button
-      ]
-    });
-  };
-
 };

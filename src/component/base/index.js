@@ -6,5 +6,3 @@ import './state/index.css';
 import './typography/index.css';
 import './zindex/index.css';
 import './utility/index.css';
-
-export const base = {};

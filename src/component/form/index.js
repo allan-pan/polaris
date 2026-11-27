@@ -1,26 +1,22 @@
-import { fieldset } from './fieldset';
-import { group } from './group';
-import { groupText } from './groupText';
-import { helper } from './helper';
-import { indent } from './indent';
-import { inline } from './inline';
-import { label } from './label';
-import { wrap } from './wrap';
-import { grid } from './grid';
-
-import * as input from './input';
-
-import './index.css';
+export {
+  formFieldset,
+  formGrid,
+  formIndent,
+  formWrap,
+  formHelper,
+  formGroup,
+  formInline,
+  formLabel
+} from './layout';
 
 export {
-  fieldset,
-  grid,
-  group,
-  groupText,
-  helper,
-  indent,
-  inline,
-  label,
-  wrap,
-  input
-};
+  checkboxControl,
+  textControl,
+  selectControl,
+  helperTextControl,
+  radioItem,
+  radioGridControl
+} from './fields';
+
+export { sliderControl } from './slider';
+export { hexControl, colorButtonControl } from './color';

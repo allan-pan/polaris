@@ -5,11 +5,23 @@
   --tile-display-visual-color-focus-hover: var(--theme-primary-text-030);
 }
 
+.tile-custom-color {
+  --tile-color: var(--theme-color);
+  --tile-color-focus-hover: var(--theme-color);
+  --tile-display-visual-color-focus-hover: var(--theme-color-text);
+  --button-link-text: var(--theme-color-text);
+  --button-link-text-focus-hover: var(--theme-color-text);
+  --button-link-text-active: var(--theme-color-text);
+  --theme-tile-item-opacity: 100;
+}
+
 .is-tile-style-block {
   --tile-edit-height-tall: 5em;
   --tile-edit-height-short: calc(var(--tile-edit-height-tall) / 2);
   --tile-edit-height: var(--tile-edit-height-tall);
   --tile-url-height: 2.25em;
+  --tile-cell-width: 11em;
+  --tile-cell-height: 10em;
 }
 
 .is-tile-style-list {
@@ -17,14 +29,8 @@
   --tile-edit-height-short: 2em;
   --tile-edit-height: var(--tile-edit-height-short);
   --tile-url-height: 1.5em;
-}
-
-.is-tile-style-block {
-  --tile-url-height: 2.25em;
-}
-
-.is-tile-style-list {
-  --tile-url-height: 1.5em;
+  --tile-cell-width: 20em;
+  --tile-cell-height: 4em;
 }
 
 :root {
@@ -70,16 +76,6 @@
   border-top-right-radius: 0;
   border-bottom-left-radius: calc(var(--theme-radius) * 0.01em);
   border-bottom-right-radius: 0;
-}
-
-.is-tile-style-block {
-  --tile-cell-width: 11em;
-  --tile-cell-height: 10em;
-}
-
-.is-tile-style-list {
-  --tile-cell-width: 20em;
-  --tile-cell-height: 4em;
 }
 
 .tile-list {
@@ -191,7 +187,6 @@
 
 .is-tile-edit .tile-front {
   height: calc(100% - var(--tile-edit-height));
-  transition-delay: calc(var(--tile-transition-delay) * 0.03s);
 }
 
 .is-tile-line-show:not(.is-tile-edit) .tile-front {
@@ -305,7 +300,6 @@
 
 .is-tile-edit .tile-display {
   font-size: 0.5em;
-  transition-delay: calc(var(--tile-transition-delay) * 0.03s);
 }
 
 .is-tile-alignment-top-left .tile-display-wrap {
@@ -392,7 +386,6 @@
 .is-tile-edit .tile-back {
   height: 100%;
   top: 0;
-  transition-delay: calc(var(--tile-transition-delay) * 0.03s);
 }
 
 .is-tile-line-show .tile-back {
@@ -511,7 +504,6 @@
   overflow: hidden;
   pointer-events: none;
   transition: top var(--layout-transition-extra-fast), bottom var(--layout-transition-extra-fast);
-  transition-delay: calc(var(--tile-transition-delay) * 0.03s);
 }
 
 .is-tile-style-block .tile-control {
@@ -565,13 +557,11 @@
 .is-tile-edit.is-tile-orientation-top .tile-control {
   top: 0;
   transition: top var(--layout-duration-04) var(--layout-timing-bounce) var(--layout-duration-01);
-  transition-delay: calc(var(--tile-transition-delay) * 0.03s);
 }
 
 .is-tile-edit.is-tile-orientation-bottom .tile-control {
   bottom: 0;
   transition: bottom var(--layout-duration-04) var(--layout-timing-bounce) var(--layout-duration-01);
-  transition-delay: calc(var(--tile-transition-delay) * 0.03s);
 }
 
 .tile-control-button {
@@ -779,15 +769,6 @@
 
 .is-tile-orientation-bottom .tile-url {
   bottom: calc(-1 * var(--tile-url-height));
-}
-
-.is-tile-edit.is-tile-orientation-top.is-tile-url-show .tile:focus-within .tile-url,
-.is-tile-edit.is-tile-orientation-top.is-tile-url-show .tile:focus .tile-url,
-.is-tile-edit.is-tile-orientation-top.is-tile-url-show .tile:hover .tile-url,
-.is-tile-edit.is-tile-orientation-bottom.is-tile-url-show .tile:focus-within .tile-url,
-.is-tile-edit.is-tile-orientation-bottom.is-tile-url-show .tile:focus .tile-url,
-.is-tile-edit.is-tile-orientation-bottom.is-tile-url-show .tile:hover .tile-url {
-  transition-delay: calc(var(--tile-transition-delay) * 0.03s);
 }
 
 .is-tile-orientation-top.is-tile-url-show:not(.is-tile-edit) .tile:focus-within .tile-url,

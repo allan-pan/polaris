@@ -1,0 +1,67 @@
+:root {
+  --form-label: var(--theme-primary-text-010);
+  --form-label-hover: var(--theme-primary-text-010);
+  --form-label-focus-active: var(--theme-primary-text-010);
+  --form-label-checked: var(--theme-primary-text-010);
+  --form-label-disabled: var(--theme-primary-030);
+}
+
+label {
+  padding: 0;
+  color: hsl(var(--form-label));
+  margin-bottom: 0;
+  font-size: 1em;
+  display: block;
+  transition: color var(--layout-transition-extra-fast);
+}
+
+label:not(.label-no-padding):not(:only-child):not(:last-child) {
+  padding-bottom: 1em;
+}
+
+label.disabled {
+  color: hsl(var(--form-label-disabled));
+}
+
+.label-block {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  gap: 0.25em;
+}
+
+input:disabled+label .label-block-item,
+input:disabled:hover+label .label-block-item,
+input:disabled:focus+label .label-block-item {
+  color: hsl(var(--form-label-disabled));
+  cursor: default;
+}
+
+.form-slider-label {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin: 0;
+  color: hsl(var(--form-input-text));
+  font-size: 1em;
+  font-family: var(--theme-font-ui-name);
+  font-weight: var(--theme-font-ui-weight);
+  font-style: var(--theme-font-ui-style);
+  white-space: nowrap;
+  transition: color var(--layout-transition-extra-fast);
+}
+
+.form-slider-label:hover,
+.form-slider-label:focus,
+.form-slider-label:active {
+  color: hsl(var(--form-input-text-hover));
+  outline: none;
+}
+
+.form-slider-label.disabled,
+.form-slider-label.disabled:hover,
+.form-slider-label.disabled:focus,
+.form-slider-label.disabled:active {
+  color: hsl(var(--form-label-disabled));
+  cursor: default;
+}

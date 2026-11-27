@@ -13,7 +13,3 @@
 .is-scroll-disabled {
   overflow: hidden !important;
 }
-
-.is-pop {
-  animation: pop var(--layout-transition-medium) 1;
-}

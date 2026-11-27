@@ -1,15 +1,14 @@
-import { component } from './component';
+import './component/reset';
+import './component/base';
 
-component.data.init();
+import { data } from './component/data';
+import { theme } from './component/theme';
+import { layout } from './component/layout';
+import { toolbar } from './component/toolbar';
+import { tile } from './component/tile';
 
-component.theme.init();
-
-component.layout.init();
-
-component.toolbar.init();
-
-component.tile.init();
-
-component.pageLock.init();
-
-// component.menu.open();
+data.init();
+theme.init();
+layout.init();
+toolbar.init();
+tile.init();

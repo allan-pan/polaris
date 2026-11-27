@@ -1,311 +1,235 @@
 import { state } from '../state';
+import { applyCSSVar, applyCSSClass, applyCSSState } from '../state/css';
 import { data } from '../data';
 import { layout } from '../layout';
+import { tileDefault } from './default';
 
-import { TileItem } from '../tileItem';
-import { TileEmpty } from '../tileEmpty';
-import { TileForm } from '../tileForm';
-import { StagedTile } from '../stagedTile';
-import { Modal } from '../modal';
+import { createButton } from '../button';
+import { createModal } from '../modal';
+import { createTileItem } from './item';
+import { createTileForm } from './form';
 
-import { node } from '../../utility/node';
-import { clearChildNode } from '../../utility/clearChildNode';
-import { applyCSSVar } from '../../utility/applyCSSVar';
-import { applyCSSClass } from '../../utility/applyCSSClass';
-import { applyCSSState } from '../../utility/applyCSSState';
+import { el } from '../../utility/el';
 
 import Sortable from 'sortablejs';
 
 import './index.css';
+import './empty.css';
 
-const tile = {};
+const areaEl = el('div', { className: 'tile-area' });
+const listEl = el('div', { className: 'tile-list' });
 
-tile.element = {
-  area: node('div|class:tile-area'),
-  list: node('div|class:tile-list')
+let renderedItems = [];
+
+const createEmptyState = (onAdd) => {
+  const addButton = createButton({
+    text: 'Add a new Tile',
+    iconName: 'addTile',
+    size: 'small',
+    onClick: onAdd
+  });
+
+  return el('div', { className: 'tile-empty' }, [
+    el('p', { className: 'tile-empty-headline small muted', text: 'No Tiles' }),
+    el('div', { className: 'tile-empty-control' }, [addButton.element])
+  ]);
 };
 
-// default tiles come from the editable defaults.js
-tile.all = JSON.parse(JSON.stringify(window.polarisDefaults.tile));
-
-tile.area = {
-  render: () => {
-
-    tile.element.area.appendChild(tile.element.list);
-
-    layout.element.tile.appendChild(tile.element.area);
-
+const propagateTileSettings = (link, propagate) => {
+  if (!propagate.display && !propagate.layout && !propagate.theme) {
+    return;
   }
-};
 
-tile.tile = {
-  current: []
-};
+  state.tiles.forEach((item) => {
+    if (propagate.display) {
+      item.display.visual.show = link.display.visual.show;
+      item.display.visual.size = link.display.visual.size;
+      item.display.alignment = link.display.alignment;
+      item.display.translate = { ...link.display.translate };
+    }
 
-tile.item = {
-  mod: {
-    add: (tileData) => {
+    if (propagate.layout) {
+      item.shape.wide = link.shape.wide;
+      item.shape.tall = link.shape.tall;
+    }
 
-      tile.all.splice(tileData.position.destination, 0, tileData.link);
-      data.save();
-
-    },
-    edit: (tileData) => {
-
-      tile.all.splice(tileData.position.origin, 1);
-      tile.all.splice(tileData.position.destination, 0, tileData.link);
-      data.save();
-
-    },
-    move: (tileData) => {
-
-      tileData.link = tile.all.splice(tileData.position.origin, 1)[0];
-
-      tile.all.splice(tileData.position.destination, 0, tileData.link);
-      data.save();
-
-    },
-    remove: (tileData) => {
-
-      tile.all.splice(tileData.position.origin, 1);
-      data.save();
-
-    },
-    propagate: (tileData) => {
-
-      if (tileData.propagate.display || tileData.propagate.layout || tileData.propagate.theme) {
-
-        tile.all.forEach((item, i) => {
-
-          if (tileData.propagate.display) {
-            item.display.visual.show = tileData.link.display.visual.show;
-            item.display.visual.size = tileData.link.display.visual.size;
-            item.display.alignment = tileData.link.display.alignment;
-            item.display.translate = tileData.link.display.translate;
-          };
-
-          if (tileData.propagate.layout) {
-            item.shape.wide = tileData.link.shape.wide;
-            item.shape.tall = tileData.link.shape.tall;
-          };
-
-          if (tileData.propagate.theme) {
-            item.accent = tileData.link.accent;
-          };
-
-        });
-
-        data.save();
+    if (propagate.theme) {
+      item.accent = {
+        custom: link.accent.custom,
+        rgb: { ...link.accent.rgb }
       };
+    }
+  });
+};
 
+const moveTile = (origin, destination) => {
+  const clamped = Math.max(0, Math.min(state.tiles.length - 1, destination));
+  if (clamped === origin) {
+    return;
+  }
+
+  const [moved] = state.tiles.splice(origin, 1);
+  state.tiles.splice(clamped, 0, moved);
+  data.save();
+  tile.render();
+};
+
+const removeTile = (index) => {
+  state.tiles.splice(index, 1);
+  data.save();
+  tile.render();
+};
+
+const openTileModal = ({ link, position, isNew, heading, successText, onSave }) => {
+  const tileForm = createTileForm({
+    link,
+    position,
+    tileCount: state.tiles.length,
+    isNew
+  });
+
+  const modal = createModal({
+    heading,
+    content: tileForm.element,
+    successText,
+    width: state.current.tile.style === 'block' ? 60 : 70,
+    maxHeight: true,
+    successAction: () => {
+      onSave(tileForm.getDraft());
+    }
+  });
+
+  modal.open();
+};
+
+const openEditModal = (index) => {
+  openTileModal({
+    link: state.tiles[index],
+    position: index,
+    isNew: false,
+    heading: 'Edit tile',
+    successText: 'Save',
+    onSave: ({ link, position, propagate }) => {
+      state.tiles.splice(index, 1);
+      state.tiles.splice(position, 0, link);
+      propagateTileSettings(link, propagate);
+      data.save();
+      tile.render();
+    }
+  });
+};
+
+const openAddModal = () => {
+  openTileModal({
+    link: tileDefault,
+    position: state.tiles.length,
+    isNew: true,
+    heading: 'Add a new Tile',
+    successText: 'Add',
+    onSave: ({ link, position, propagate }) => {
+      link.timestamp = Date.now();
+      state.tiles.splice(position, 0, link);
+      propagateTileSettings(link, propagate);
+      data.save();
+      tile.render();
+    }
+  });
+};
+
+const updateGridSize = () => {
+  if (!listEl.isConnected || layout.element.tile.clientWidth === 0) {
+    return;
+  }
+
+  const listStyle = window.getComputedStyle(listEl);
+  const areaStyle = window.getComputedStyle(areaEl);
+  const cellWidth = parseFloat(listStyle.getPropertyValue('--tile-cell-width')) * parseFloat(listStyle.fontSize);
+  const gap = parseFloat(listStyle.columnGap) || 0;
+  const padding = parseFloat(areaStyle.paddingLeft) + parseFloat(areaStyle.paddingRight);
+
+  if (!Number.isFinite(cellWidth) || cellWidth <= 0) {
+    return;
+  }
+
+  const availableWidth = layout.element.tile.clientWidth - padding;
+  const maxColumnCount = Math.max(1, Math.floor((availableWidth + gap) / (cellWidth + gap)));
+  const wideTilesUseTwoColumns = window.innerWidth >= 900 && ['md', 'lg', 'xl', 'xxl'].includes(state.current.layout.breakpoint);
+  const requiredColumnCount = state.tiles.reduce(
+    (count, item) => count + (wideTilesUseTwoColumns && item.shape.wide ? 2 : 1),
+    0
+  );
+  const columnCount = Math.min(Math.max(1, requiredColumnCount), maxColumnCount);
+  const width = (columnCount * cellWidth) + ((columnCount - 1) * gap) + padding;
+
+  layout.element.tile.style.setProperty('--tile-column-count', columnCount);
+  layout.element.tile.style.setProperty('--tile-area-width', `${width}px`);
+};
+
+export const tile = {
+  edit: {
+    render: () => {
+      applyCSSState('tile.edit');
+      const editing = Boolean(state.current.tile.edit);
+      renderedItems.forEach((item) => item.setControlsEnabled(editing));
+    },
+    toggle: () => {
+      state.current.tile.edit = !state.current.tile.edit;
+      tile.edit.render();
     }
   },
+  openAddModal,
   render: () => {
+    renderedItems = [];
+    listEl.replaceChildren();
 
-    if (tile.all.length > 0) {
+    if (state.tiles.length > 0) {
+      state.tiles.forEach((link, index) => {
+        const item = createTileItem({
+          link,
+          onMove: (delta) => moveTile(index, index + delta),
+          onEdit: () => openEditModal(index),
+          onRemove: () => removeTile(index)
+        });
 
-      tile.all.forEach((item, i) => {
-
-        const currentTileData = new StagedTile(item);
-
-        currentTileData.position.origin = i;
-
-        currentTileData.position.destination = i;
-
-        const tileItem = new TileItem({ tileData: currentTileData });
-
-        tileItem.tile().index = i;
-
-        tile.element.list.appendChild(tileItem.tile());
-
-        tile.tile.current.push(tileItem);
-
+        listEl.appendChild(item.element);
+        renderedItems.push(item);
       });
-
     } else {
+      listEl.appendChild(createEmptyState(openAddModal));
+    }
 
-      const tileEmpty = new TileEmpty();
-
-      tile.element.list.appendChild(tileEmpty.empty());
-
-    };
-
+    updateGridSize();
   },
-  clear: () => {
+  init: () => {
+    applyCSSVar(['tile.size']);
+    applyCSSClass([
+      'tile.orientation',
+      'tile.style'
+    ]);
+    applyCSSState([
+      'tile.show',
+      'tile.hoverScale.show',
+      'tile.shadow.show',
+      'tile.line.show',
+      'tile.url.show'
+    ]);
 
-    tile.tile.current = [];
+    areaEl.appendChild(listEl);
+    layout.element.tile.appendChild(areaEl);
+    layout.onResize(updateGridSize);
 
-    clearChildNode(tile.element.list);
-
-  }
-};
-
-tile.edit = {
-  open: () => {
-
-    state.get.current().tile.edit = true;
-
-    tile.edit.render();
-
-  },
-  close: () => {
-
-    state.get.current().tile.edit = false;
-
-    tile.edit.render();
-
-  },
-  toggle: () => {
-
-    if (state.get.current().tile.edit) {
-      tile.edit.close();
-    } else {
-      tile.edit.open();
-    };
-
-  },
-  render: () => {
-
-    applyCSSState('tile.edit');
-
-    if (tile.tile.current.length > 0) {
-
-      tile.tile.current.forEach((item, i) => {
-
-        if (state.get.current().tile.edit) {
-          item.control.enable();
-        } else {
-          item.control.disable();
-        };
-
-      });
-
-    };
-
-  }
-};
-
-tile.add = {
-  mod: {
-    open: () => { state.get.current().tile.add = true; },
-    close: () => { state.get.current().tile.add = false; }
-  },
-  render: () => {
-
-    const newTileData = new StagedTile();
-
-    newTileData.type.new = true;
-
-    newTileData.position.destination = tile.all.length;
-
-    const tileForm = new TileForm({ tileData: newTileData });
-
-    const addModal = new Modal({
-      heading: 'Add a new Tile',
-      content: tileForm.form(),
-      successText: 'Add',
-      width: (state.get.current().tile.style === 'block') ? 60 : 70,
-      maxHeight: true,
-      openAction: () => {
-
-        tile.add.mod.open();
-
-      },
-      closeAction: () => {
-
-        tile.add.mod.close();
-
-      },
-      successAction: () => {
-
-        newTileData.link.timestamp = new Date().getTime();
-
-        tile.item.mod.add(newTileData);
-
-        tile.item.mod.propagate(newTileData);
-
-        tile.add.mod.close();
-
-        tile.render();
-
-      },
-      dismissAction: () => {
-
-        tile.add.mod.close();
-
-      }
-    });
-
-    addModal.open();
-
-    tileForm.tab.update();
-
-  }
-};
-
-tile.sort = {
-  sortable: null,
-  bind: () => {
-
-    tile.sort.sortable = Sortable.create(tile.element.list, {
+    Sortable.create(listEl, {
       handle: '.tile-control-sort',
       ghostClass: 'tile-sort-placeholder',
       animation: 500,
       easing: 'cubic-bezier(0.8, 0.8, 0.4, 1.4)',
       filter: '.tile-empty',
       onEnd: (event) => {
-
-        const newTileData = new StagedTile();
-
-        newTileData.position.origin = event.oldIndex;
-
-        newTileData.position.destination = event.newIndex;
-
-        newTileData.type.existing = true;
-
-        tile.item.mod.move(newTileData);
-
-        tile.render();
-
+        moveTile(event.oldIndex, event.newIndex);
       }
     });
 
+    tile.render();
+    tile.edit.render();
   }
 };
-
-// draw all the tile tiles again
-tile.render = () => {
-
-  tile.item.clear();
-
-  tile.item.render();
-
-  tile.sort.bind();
-
-  layout.tile.size();
-
-};
-
-tile.init = () => {
-  applyCSSVar([
-    'tile.size'
-  ]);
-  applyCSSClass([
-    'tile.item.justify',
-    'tile.orientation',
-    'tile.style'
-  ]);
-  applyCSSState([
-    'tile.show',
-    'tile.hoverScale.show',
-    'tile.shadow.show',
-    'tile.line.show',
-    'tile.url.show'
-  ]);
-  tile.area.render();
-  tile.add.mod.close();
-  tile.render();
-  tile.edit.render();
-};
-
-export { tile };

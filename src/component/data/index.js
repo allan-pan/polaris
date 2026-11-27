@@ -1,95 +1,27 @@
 import { state } from '../state';
-import { tile } from '../tile';
 import { appName } from '../appName';
+import { tileDefault } from '../tile/default';
 
-import { dateTime } from '../../utility/dateTime';
-
-const data = {};
 const storageKey = appName;
 
-data.set = (key, value) => {
-  localStorage.setItem(key, value);
+const clearTransientState = (targetState) => {
+  targetState.tile.edit = false;
 };
 
-data.get = (key) => {
-  return localStorage.getItem(key);
+const padTwoDigits = (value) => String(value).padStart(2, '0');
+
+const isPlainObject = (value) => (
+  value !== null && typeof value === 'object' && !Array.isArray(value)
+);
+
+const isFiniteNumber = (value) => typeof value === 'number' && Number.isFinite(value);
+
+const matchesDefaultType = (value, defaultValue) => {
+  if (typeof defaultValue === 'number') {
+    return isFiniteNumber(value);
+  }
+  return typeof value === typeof defaultValue;
 };
-
-// the current settings and tiles, in the same format as a backup file
-data.snapshot = () => {
-  const savedState = JSON.parse(JSON.stringify(state.get.current()));
-  savedState.modal = false;
-  savedState.menu = false;
-  savedState.tile.edit = false;
-  savedState.tile.add = false;
-
-  return {
-    [appName]: true,
-    state: savedState,
-    tile: tile.all
-  };
-};
-
-data.save = () => {
-  data.set(storageKey, JSON.stringify(data.snapshot()));
-};
-
-data.load = () => {
-  const stored = data.get(storageKey) || data.get('polaris-data');
-
-  if (!stored) {
-    return null;
-  };
-
-  try {
-    return JSON.parse(stored);
-  } catch (error) {
-    console.error('Unable to load stored Polaris data.', error);
-    return null;
-  };
-};
-
-data.export = () => {
-
-  let timestamp = dateTime();
-
-  const leadingZero = (value) => {
-    if (value < 10) {
-      value = '0' + value;
-    };
-    return value;
-  };
-
-  timestamp.hours = leadingZero(timestamp.hours);
-  timestamp.minutes = leadingZero(timestamp.minutes);
-  timestamp.seconds = leadingZero(timestamp.seconds);
-  timestamp.date = leadingZero(timestamp.date);
-  timestamp.month = leadingZero(timestamp.month + 1);
-  timestamp.year = leadingZero(timestamp.year);
-  timestamp = timestamp.year + '.' + timestamp.month + '.' + timestamp.date + ' - ' + timestamp.hours + ' ' + timestamp.minutes + ' ' + timestamp.seconds;
-
-  const fileName = appName + ' backup - ' + timestamp + '.json';
-
-  const dataToExport = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(data.snapshot()));
-
-  const link = document.createElement('a');
-
-  link.setAttribute('href', dataToExport);
-
-  link.setAttribute('download', fileName);
-
-  link.addEventListener('click', () => { link.remove(); });
-
-  document.querySelector('body').appendChild(link);
-
-  link.click();
-
-};
-
-const isPlainObject = (value) => {
-  return value !== null && typeof value === 'object' && !Array.isArray(value);
-};
-
 
 const applyBackup = (defaults, backup) => {
   const result = {};
@@ -100,43 +32,139 @@ const applyBackup = (defaults, backup) => {
     if (isPlainObject(defaults[key])) {
       result[key] = applyBackup(defaults[key], isPlainObject(value) ? value : {});
     } else {
-      result[key] = (value === undefined || typeof value !== typeof defaults[key]) ? defaults[key] : value;
-    };
+      result[key] = (value === undefined || !matchesDefaultType(value, defaults[key]))
+        ? defaults[key]
+        : value;
+    }
   });
 
   return result;
 };
 
+const migrateLegacyTile = (raw) => {
+  if (!isPlainObject(raw)) {
+    return {};
+  }
 
-data.import = (text) => {
+  const rawVisual = raw.display?.visual;
+  const isLegacyBg = isPlainObject(raw.background) && 'show' in raw.background;
 
-  const backup = JSON.parse(text);
-
-  if (!isPlainObject(backup) || backup[appName] !== true || !isPlainObject(backup.state) || !Array.isArray(backup.tile)) {
-    throw new Error('This file is not a ' + appName + ' backup.');
+  return {
+    ...raw,
+    display: {
+      ...raw.display,
+      visual: {
+        ...rawVisual,
+        letter: typeof rawVisual?.letter === 'string'
+          ? rawVisual.letter
+          : rawVisual?.letter?.text
+      }
+    },
+    accent: {
+      ...raw.accent,
+      custom: typeof raw.accent?.custom === 'boolean'
+        ? raw.accent.custom
+        : raw.accent?.by === 'custom'
+    },
+    background: {
+      type: isLegacyBg
+        ? (raw.background.show ? 'image' : 'color')
+        : raw.background?.type,
+      rgb: raw.background?.rgb ?? raw.color?.rgb,
+      imageUrl: typeof raw.background?.imageUrl === 'string'
+        ? raw.background.imageUrl
+        : raw.background?.image?.url
+    },
+    shape: {
+      wide: Boolean(raw.shape?.wide),
+      tall: Boolean(raw.shape?.tall)
+    }
   };
-
-  data.set(storageKey, JSON.stringify({
-    [appName]: true,
-    state: applyBackup(state.get.default(), backup.state),
-    tile: backup.tile
-  }));
-
 };
 
-data.init = () => {
-  const stored = data.load();
+// Normalizes both the current tile schema and legacy backups
+const normalizeTile = (raw) => {
+  const normalized = applyBackup(tileDefault, migrateLegacyTile(raw));
 
-  if (stored) {
-    state.current = stored.state;
-    state.current.modal = false;
-    state.current.menu = false;
-    state.current.tile.edit = false;
-    state.current.tile.add = false;
-    tile.all = stored.tile;
-  } else {
-    state.set.default();
-  };
+  if (!state.option.layout.alignment.includes(normalized.display.alignment)) {
+    normalized.display.alignment = tileDefault.display.alignment;
+  }
+
+  normalized.background.type = normalized.background.type === 'image' ? 'image' : 'color';
+  normalized.timestamp = isFiniteNumber(raw?.timestamp) ? raw.timestamp : null;
+
+  return normalized;
 };
 
-export { data };
+const loadStored = () => {
+  const stored = localStorage.getItem(storageKey) || localStorage.getItem('polaris-data');
+
+  if (!stored) {
+    return null;
+  }
+
+  try {
+    return JSON.parse(stored);
+  } catch (error) {
+    console.error('Unable to load stored Polaris data.', error);
+    return null;
+  }
+};
+
+export const data = {
+  // the current settings and tiles, in the same format as a backup file
+  snapshot: () => {
+    const savedState = structuredClone(state.current);
+    clearTransientState(savedState);
+
+    return {
+      [appName]: true,
+      state: savedState,
+      tile: state.tiles
+    };
+  },
+  save: () => {
+    localStorage.setItem(storageKey, JSON.stringify(data.snapshot()));
+  },
+  export: () => {
+    const now = new Date();
+    const datePart = `${padTwoDigits(now.getFullYear())}.${padTwoDigits(now.getMonth() + 1)}.${padTwoDigits(now.getDate())}`;
+    const timePart = `${padTwoDigits(now.getHours())} ${padTwoDigits(now.getMinutes())} ${padTwoDigits(now.getSeconds())}`;
+    const fileName = `${appName} backup - ${datePart} - ${timePart}.json`;
+    const dataToExport = `data:text/json;charset=utf-8,${encodeURIComponent(JSON.stringify(data.snapshot()))}`;
+    const link = document.createElement('a');
+
+    link.setAttribute('href', dataToExport);
+    link.setAttribute('download', fileName);
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+  },
+  import: (text) => {
+    const backup = JSON.parse(text);
+
+    if (!isPlainObject(backup) || backup[appName] !== true || !isPlainObject(backup.state) || !Array.isArray(backup.tile)) {
+      throw new Error(`This file is not a ${appName} backup.`);
+    }
+
+    localStorage.setItem(storageKey, JSON.stringify({
+      [appName]: true,
+      state: applyBackup(state.getDefault(), backup.state),
+      tile: backup.tile.map(normalizeTile)
+    }));
+  },
+  init: () => {
+    const stored = loadStored();
+
+    if (stored && isPlainObject(stored.state)) {
+      state.current = applyBackup(state.getDefault(), stored.state);
+      clearTransientState(state.current);
+      const rawTiles = Array.isArray(stored.tile) ? stored.tile : window.polarisDefaults.tile;
+      state.tiles = rawTiles.map(normalizeTile);
+    } else {
+      state.reset();
+      state.tiles = window.polarisDefaults.tile.map(normalizeTile);
+    }
+  }
+};

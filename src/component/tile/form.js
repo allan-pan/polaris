@@ -3,21 +3,12 @@ import { tileDefault } from './default';
 
 import {
   checkboxControl,
-  formFieldset,
-  formIndent,
-  formInline,
-  formLabel,
-  formWrap,
-  helperTextControl,
   hexControl,
-  radioGridControl,
-  radioItem,
   selectControl,
   sliderControl,
   textControl
 } from '../form';
 import { createTab } from '../tab';
-import { createAlert } from '../alert';
 import { createTilePreview } from './preview';
 
 import { el } from '../../utility/el';
@@ -51,23 +42,82 @@ const ordinalNumber = (number) => {
   return `${number}th`;
 };
 
-const indentedBlock = (children) => formWrap([formIndent(children)]);
-const indentedFieldset = (children) => formFieldset([indentedBlock(children)]);
+const row = (title, description, controlEl) => el('div', { className: 'settings-row' }, [
+  el('div', { className: 'settings-row-meta' }, [
+    el('span', { className: 'settings-row-title', text: title }),
+    ...(description ? [el('span', { className: 'settings-row-desc', text: description })] : [])
+  ]),
+  el('div', { className: 'settings-row-control' }, [controlEl])
+]);
 
-const createPropagateAlert = ({ key, id, labelText, draftPropagate }) => {
-  const checkbox = checkboxControl({
-    id,
-    labelText,
-    checked: false,
-    onChange: (checked) => {
-      draftPropagate[key] = checked;
-    }
+const stackedRow = (title, controlEl, description) => el('div', { className: 'settings-row-stacked' }, [
+  el('div', { className: 'settings-row-meta' }, [
+    el('span', { className: 'settings-row-title', text: title }),
+    ...(description ? [el('span', { className: 'settings-row-desc', text: description })] : [])
+  ]),
+  controlEl
+]);
+
+const createPropagateCheckbox = ({ key, id, labelText, draftPropagate }) => checkboxControl({
+  id,
+  labelText,
+  checked: false,
+  onChange: (checked) => {
+    draftPropagate[key] = checked;
+  }
+}).wrap();
+
+const createAlignmentPicker = ({ value, onChange }) => {
+  const buttons = ALIGNMENT_OPTIONS.map((opt) => {
+    const btn = el('button', {
+      className: opt.value === value ? 'align-dot-btn is-active' : 'align-dot-btn',
+      attrs: {
+        type: 'button',
+        title: opt.labelText,
+        'aria-label': opt.labelText,
+        'aria-pressed': String(opt.value === value)
+      },
+      on: {
+        click: () => {
+          buttons.forEach((b) => {
+            const active = b.value === opt.value;
+            b.element.classList.toggle('is-active', active);
+            b.element.setAttribute('aria-pressed', String(active));
+          });
+          onChange(opt.value);
+        }
+      }
+    }, [el('span', { className: 'align-dot' })]);
+
+    return { value: opt.value, element: btn };
   });
 
-  return createAlert([checkbox.wrap()]);
+  return el('div', {
+    className: 'align-matrix',
+    attrs: { role: 'group', 'aria-label': 'Text alignment' }
+  }, buttons.map((b) => b.element));
 };
 
-const buildDetailsTab = ({ draftLink, initialPosition, tileCount, isNew, onPositionChange, refreshPreview }) => {
+const createSegmented = ({ options, value, onChange }) => {
+  const buttons = options.map((opt) => {
+    const btn = el('button', {
+      className: opt.value === value ? 'segmented-btn is-active' : 'segmented-btn',
+      text: opt.label,
+      attrs: { type: 'button' },
+      on: {
+        click: () => {
+          buttons.forEach((b) => b.element.classList.toggle('is-active', b.value === opt.value));
+          onChange(opt.value);
+        }
+      }
+    });
+    return { value: opt.value, element: btn };
+  });
+
+  return el('div', { className: 'segmented' }, buttons.map((b) => b.element));
+};
+
+const buildDetailsTab = ({ draftLink, draftPropagate, initialPosition, tileCount, isNew, onPositionChange, refreshPreview }) => {
   const positionCount = Math.max(tileCount + (isNew ? 1 : 0), 1);
   const positionOptions = Array.from({ length: positionCount }, (_, i) => ordinalNumber(i + 1));
 
@@ -76,6 +126,7 @@ const buildDetailsTab = ({ draftLink, initialPosition, tileCount, isNew, onPosit
     value: draftLink.url,
     placeholder: 'https://www.example.com/',
     labelText: 'URL',
+    srOnly: true,
     onChange: (value) => {
       draftLink.url = value;
       refreshPreview();
@@ -85,25 +136,60 @@ const buildDetailsTab = ({ draftLink, initialPosition, tileCount, isNew, onPosit
   const positionSelect = selectControl({
     id: 'position-destination',
     labelText: 'Position',
+    srOnly: true,
     options: positionOptions,
     selectedIndex: initialPosition,
     onChange: onPositionChange
   });
 
-  return el('div', { className: 'tile-form-url' }, [
-    indentedFieldset([url.wrap()]),
-    indentedFieldset([positionSelect.wrap()])
+  const shapeWide = checkboxControl({
+    id: 'shape-wide',
+    labelText: 'Wide',
+    checked: draftLink.shape.wide,
+    onChange: (checked) => {
+      draftLink.shape.wide = checked;
+      refreshPreview();
+    }
+  });
+
+  const shapeTall = checkboxControl({
+    id: 'shape-tall',
+    labelText: 'Tall',
+    checked: draftLink.shape.tall,
+    onChange: (checked) => {
+      draftLink.shape.tall = checked;
+      refreshPreview();
+    }
+  });
+
+  const shapeToggles = el('div', { className: 'tile-shape-toggles' }, [
+    shapeWide.wrap(),
+    shapeTall.wrap()
+  ]);
+
+  return el('div', { className: 'tile-tab-pane' }, [
+    stackedRow('URL', url.wrap()),
+    row('Position', 'Order in the tile grid', positionSelect.wrap()),
+    row('Shape', 'Span across 2 columns or rows', shapeToggles),
+    el('div', { className: 'settings-footer-note' }, [
+      createPropagateCheckbox({
+        key: 'layout',
+        id: 'apply-to-all-layout',
+        labelText: 'Apply tile shape to all other tiles',
+        draftPropagate
+      })
+    ])
   ]);
 };
 
 const buildDisplayTab = ({ draftLink, draftPropagate, refreshPreview }) => {
   const visualShow = checkboxControl({
     id: 'display-visual-show',
-    labelText: 'Show Text',
+    labelText: 'Show',
     checked: draftLink.display.visual.show,
     onChange: (checked) => {
       draftLink.display.visual.show = checked;
-      syncDisabled();
+      syncVisibility();
       refreshPreview();
     }
   });
@@ -132,26 +218,17 @@ const buildDisplayTab = ({ draftLink, draftPropagate, refreshPreview }) => {
     }
   });
 
-  const alignment = radioGridControl({
-    options: ALIGNMENT_OPTIONS,
-    label: 'Text alignment',
-    groupName: 'display-alignment',
+  const alignment = createAlignmentPicker({
     value: draftLink.display.alignment,
-    gridSize: '3x3',
     onChange: (value) => {
       draftLink.display.alignment = value;
       refreshPreview();
     }
   });
 
-  const translateLabel = formLabel({
-    text: 'Adjust Text position',
-    noPadding: true
-  });
-
   const translateX = sliderControl({
     id: 'display-translate-x',
-    labelText: 'Horizontal',
+    labelText: 'Offset X',
     value: draftLink.display.translate.x,
     defaultValue: tileDefault.display.translate.x,
     ...TILE_MIN_MAX.translate,
@@ -163,7 +240,7 @@ const buildDisplayTab = ({ draftLink, draftPropagate, refreshPreview }) => {
 
   const translateY = sliderControl({
     id: 'display-translate-y',
-    labelText: 'Vertical',
+    labelText: 'Offset Y',
     value: draftLink.display.translate.y,
     defaultValue: tileDefault.display.translate.y,
     ...TILE_MIN_MAX.translate,
@@ -185,103 +262,38 @@ const buildDisplayTab = ({ draftLink, draftPropagate, refreshPreview }) => {
     }
   });
 
-  const shapeWide = checkboxControl({
-    id: 'shape-wide',
-    labelText: 'Wide tile',
-    description: 'Span across two columns.',
-    checked: draftLink.shape.wide,
-    onChange: (checked) => {
-      draftLink.shape.wide = checked;
-      refreshPreview();
-    }
-  });
+  const visualDetails = el('div', { className: 'tile-conditional-fields' }, [
+    row('Letter', 'Character displayed on the tile', visualLetter.wrap()),
+    el('div', { className: 'tile-slider-rows' }, [
+      visualSize.wrap(),
+      translateX.wrap(),
+      translateY.wrap(),
+      rotate.wrap()
+    ]),
+    row('Alignment', 'Anchor position inside the tile', alignment)
+  ]);
 
-  const shapeTall = checkboxControl({
-    id: 'shape-tall',
-    labelText: 'Tall tile',
-    description: 'Span across two rows.',
-    checked: draftLink.shape.tall,
-    onChange: (checked) => {
-      draftLink.shape.tall = checked;
-      refreshPreview();
-    }
-  });
-
-  const visualControls = [visualLetter, visualSize, translateX, translateY, rotate, alignment];
-  const syncDisabled = () => {
-    const hideVisual = !draftLink.display.visual.show;
-    visualControls.forEach((control) => control.setDisabled(hideVisual));
-    translateLabel.classList.toggle('disabled', hideVisual);
+  const syncVisibility = () => {
+    visualDetails.classList.toggle('is-hidden', !draftLink.display.visual.show);
   };
 
-  syncDisabled();
+  syncVisibility();
 
-  return formFieldset([
-    formWrap([
-      el('h6', { className: 'mb-4', text: 'Text Settings' }),
-      formIndent([
-        formInline({
-          gap: 'small',
-          children: [visualShow.wrap(), visualLetter.wrap()]
-        }),
-        el('hr'),
-        visualSize.wrap(),
-        el('hr'),
-        alignment.wrap(),
-        el('hr'),
-        formWrap([translateLabel]),
-        translateX.wrap(),
-        translateY.wrap(),
-        rotate.wrap(),
-        el('hr')
-      ]),
-      el('h6', { className: 'mb-4', text: 'Tile Shape' }),
-      formIndent([
-        shapeWide.wrap(),
-        shapeTall.wrap(),
-        el('hr'),
-        createPropagateAlert({
-          key: 'display',
-          id: 'apply-to-all-display',
-          labelText: 'Apply text settings to all other tiles',
-          draftPropagate
-        }),
-        createPropagateAlert({
-          key: 'layout',
-          id: 'apply-to-all-layout',
-          labelText: 'Apply tile shape to all other tiles',
-          draftPropagate
-        })
-      ])
+  return el('div', { className: 'tile-tab-pane' }, [
+    row('Show text', 'Display a letter or label on the tile', visualShow.wrap()),
+    visualDetails,
+    el('div', { className: 'settings-footer-note' }, [
+      createPropagateCheckbox({
+        key: 'display',
+        id: 'apply-to-all-display',
+        labelText: 'Apply text settings to all other tiles',
+        draftPropagate
+      })
     ])
   ]);
 };
 
 const buildThemeTab = ({ draftLink, draftPropagate, refreshPreview }) => {
-  const onBackgroundModeChange = (mode) => {
-    draftLink.background.type = mode;
-    syncDisabled();
-    refreshPreview();
-  };
-
-  const bgColorRadio = radioItem({
-    id: 'background-type-color',
-    groupName: 'tile-background-type',
-    value: 'color',
-    labelText: 'Solid colour',
-    checked: draftLink.background.type === 'color',
-    onChange: onBackgroundModeChange
-  });
-
-  const bgImageRadio = radioItem({
-    id: 'background-type-image',
-    groupName: 'tile-background-type',
-    value: 'image',
-    labelText: 'Image',
-    checked: draftLink.background.type === 'image',
-    onChange: onBackgroundModeChange
-  });
-
   const backgroundColor = hexControl({
     id: 'color',
     labelText: 'Colour',
@@ -306,17 +318,33 @@ const buildThemeTab = ({ draftLink, draftPropagate, refreshPreview }) => {
     }
   });
 
-  const backgroundImageHelper = helperTextControl([
-    'Background image only supports a direct URL to an image file.'
-  ]);
+  const colorRow = row('Colour', 'Solid fill for the tile', backgroundColor.wrap());
+  const imageRow = stackedRow(
+    'Image URL',
+    backgroundImageUrl.wrap(),
+    'Direct URL to an image file.'
+  );
+
+  const bgModeSwitch = createSegmented({
+    value: draftLink.background.type,
+    options: [
+      { value: 'color', label: 'Colour' },
+      { value: 'image', label: 'Image' }
+    ],
+    onChange: (mode) => {
+      draftLink.background.type = mode;
+      syncVisibility();
+      refreshPreview();
+    }
+  });
 
   const accentCustom = checkboxControl({
     id: 'accent-custom',
-    labelText: 'Custom text colour',
+    labelText: 'Custom',
     checked: draftLink.accent.custom,
     onChange: (checked) => {
       draftLink.accent.custom = checked;
-      syncDisabled();
+      syncVisibility();
       refreshPreview();
     }
   });
@@ -333,38 +361,30 @@ const buildThemeTab = ({ draftLink, draftPropagate, refreshPreview }) => {
     }
   });
 
-  const syncDisabled = () => {
+  const accentRow = row('Text colour', 'Override global tile text colour', accentColor.wrap());
+
+  const syncVisibility = () => {
     const isImageBg = draftLink.background.type === 'image';
-    backgroundColor.setDisabled(isImageBg);
-    backgroundImageUrl.setDisabled(!isImageBg);
-    backgroundImageHelper.setDisabled(!isImageBg);
-    accentColor.setDisabled(!draftLink.accent.custom);
+    colorRow.classList.toggle('is-hidden', isImageBg);
+    imageRow.classList.toggle('is-hidden', !isImageBg);
+    accentRow.classList.toggle('is-hidden', !draftLink.accent.custom);
   };
 
-  syncDisabled();
+  syncVisibility();
 
-  return formFieldset([
-    formWrap([
-      el('h6', { className: 'mb-4', text: 'Tile Background' }),
-      formIndent([
-        bgColorRadio.wrap(),
-        indentedBlock([backgroundColor.wrap()]),
-        bgImageRadio.wrap(),
-        indentedBlock([
-          backgroundImageUrl.wrap(),
-          backgroundImageHelper.wrap()
-        ]),
-        el('hr'),
-        accentCustom.wrap(),
-        indentedBlock([accentColor.wrap()]),
-        el('hr'),
-        createPropagateAlert({
-          key: 'theme',
-          id: 'apply-to-all-theme',
-          labelText: 'Apply text colour to all other tiles',
-          draftPropagate
-        })
-      ])
+  return el('div', { className: 'tile-tab-pane' }, [
+    row('Background', 'Solid colour or image URL', bgModeSwitch),
+    colorRow,
+    imageRow,
+    row('Custom text colour', 'Use a unique text colour for this tile', accentCustom.wrap()),
+    accentRow,
+    el('div', { className: 'settings-footer-note' }, [
+      createPropagateCheckbox({
+        key: 'theme',
+        id: 'apply-to-all-theme',
+        labelText: 'Apply text colour to all other tiles',
+        draftPropagate
+      })
     ])
   ]);
 };
@@ -388,6 +408,7 @@ export const createTileForm = ({
         tabText: 'Details',
         area: buildDetailsTab({
           draftLink,
+          draftPropagate,
           initialPosition: draftPosition,
           tileCount,
           isNew,
@@ -419,8 +440,8 @@ export const createTileForm = ({
       }
     }
   }, [
-    el('div', { className: 'tile-form-main' }, [tab.element]),
-    el('div', { className: 'tile-form-aside' }, [preview.element])
+    el('div', { className: 'tile-form-aside' }, [preview.element]),
+    el('div', { className: 'tile-form-main' }, [tab.element])
   ]);
 
   return {

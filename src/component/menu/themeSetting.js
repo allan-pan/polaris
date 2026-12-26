@@ -7,10 +7,11 @@ import { hexControl } from '../form';
 
 import { el } from '../../utility/el';
 
-const appendColorControl = (parent, { id, labelText, rgb, defaultRgb, cssVars, onRgbChange }) => {
+const appendColorRow = (parent, { id, title, description, rgb, defaultRgb, cssVars, onRgbChange }) => {
   const control = hexControl({
     id,
-    labelText,
+    labelText: title,
+    srOnly: true,
     rgb,
     defaultRgb,
     onChange: (nextRgb) => {
@@ -22,17 +23,25 @@ const appendColorControl = (parent, { id, labelText, rgb, defaultRgb, cssVars, o
     }
   });
 
-  parent.appendChild(el('div', [control.wrap()]));
+  parent.appendChild(
+    el('div', { className: 'settings-row' }, [
+      el('div', { className: 'settings-row-meta' }, [
+        el('span', { className: 'settings-row-title', text: title }),
+        el('span', { className: 'settings-row-desc', text: description })
+      ]),
+      el('div', { className: 'settings-row-control' }, [control.wrap()])
+    ])
+  );
 };
 
 export const renderThemeSettings = (parent) => {
   const current = state.current;
   const defaults = state.getDefault();
 
-  // Background: the colour behind the whole page
-  appendColorControl(parent, {
+  appendColorRow(parent, {
     id: 'theme-background-color',
-    labelText: 'Background colour',
+    title: 'Background',
+    description: 'Colour behind the entire page',
     rgb: current.theme.background.color.rgb,
     defaultRgb: defaults.theme.background.color.rgb,
     cssVars: [
@@ -47,12 +56,10 @@ export const renderThemeSettings = (parent) => {
     }
   });
 
-  parent.appendChild(el('hr'));
-
-  // Tiles: the colour of the surface that contains the tiles
-  appendColorControl(parent, {
+  appendColorRow(parent, {
     id: 'theme-tile-color',
-    labelText: 'Tile island colour',
+    title: 'Tile island',
+    description: 'Surface behind your tiles',
     rgb: current.theme.tile.color.rgb,
     defaultRgb: defaults.theme.tile.color.rgb,
     cssVars: [
@@ -67,12 +74,10 @@ export const renderThemeSettings = (parent) => {
     }
   });
 
-  parent.appendChild(el('hr'));
-
-  // Text colour used by tile labels and visual text
-  appendColorControl(parent, {
+  appendColorRow(parent, {
     id: 'theme-accent',
-    labelText: 'Text colour',
+    title: 'Text colour',
+    description: 'Labels and visual text on tiles',
     rgb: current.theme.accent.rgb,
     defaultRgb: defaults.theme.accent.rgb,
     onRgbChange: (nextRgb) => {

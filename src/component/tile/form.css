@@ -1,43 +1,153 @@
-:root {
-  --tile-form-space: calc((var(--form-space) / 4) * 1em);
-}
-
 .tile-form {
   display: block;
 }
 
-@media (min-width: 900px) {
+@media (min-width: 850px) {
   .tile-form {
     display: grid;
-    grid-template-columns: 6fr 2fr;
-    gap: var(--tile-form-space);
+    grid-template-columns: 15em 1fr;
+    gap: 1.75em;
     align-items: stretch;
-    min-height: 60vh;
+    height: 35em;
+    max-height: calc(100vh - 11em);
   }
-}
-
-.tile-form-main {
-  padding-bottom: var(--tile-form-space);
-}
-
-.tile-form .form-inline .form-wrap:last-child {
-  flex-grow: 1;
-}
-
-.tile-form .form-inline {
-  width: 100%;
-}
-
-.tile-form-url > .form-fieldset + .form-fieldset {
-  margin-top: var(--tile-form-space);
 }
 
 .tile-form-aside {
   display: none;
 }
 
-@media (min-width: 900px) {
+@media (min-width: 850px) {
   .tile-form-aside {
-    display: block;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--modal-control-bg);
+    border-radius: var(--modal-radius);
+    padding: 1.5em 1em;
   }
+}
+
+.tile-form-aside .tile-preview-area {
+  position: static;
+  transform: none;
+}
+
+.tile-form-main {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.tile-form-main .tab {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.tile-form-main .tab-nav {
+  flex-shrink: 0;
+}
+
+.tile-form-main .tab-content {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0.25em 1em 0.5em 0.15em;
+  scrollbar-color: rgba(205, 214, 244, 0.22) transparent;
+  scrollbar-width: thin;
+}
+
+.tile-tab-pane {
+  display: flex;
+  flex-direction: column;
+}
+
+.tile-shape-toggles {
+  display: flex;
+  align-items: center;
+  gap: 1.25em;
+}
+
+.tile-shape-toggles label {
+  display: flex;
+  color: var(--modal-text-label);
+  gap: 0.55em;
+}
+
+.tile-conditional-fields {
+  padding-top: 0.25em;
+}
+
+.tile-slider-rows {
+  padding: 0.75em 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65em;
+}
+
+.tile-slider-rows .form-wrap {
+  margin: 0;
+}
+
+.tile-slider-rows .form-inline {
+  width: 100%;
+}
+
+.tile-slider-rows .form-slider-label {
+  flex: 0 0 5.5em;
+}
+
+.tile-slider-rows .form-group-item-small {
+  width: 4em;
+}
+
+/* Compact 3x3 dot matrix alignment picker */
+.align-matrix {
+  display: grid;
+  grid-template-columns: repeat(3, 1.4em);
+  grid-template-rows: repeat(3, 1.4em);
+  gap: 0.2em;
+  padding: 0.35em;
+  background-color: var(--modal-control-bg);
+  border-radius: var(--modal-radius-sm);
+}
+
+.align-dot-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  border: 0;
+  border-radius: calc(var(--modal-radius-sm) * 0.5);
+  padding: 0;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+.align-dot-btn:hover,
+.align-dot-btn:focus {
+  background-color: rgba(205, 214, 244, 0.1);
+}
+
+.align-dot {
+  width: 0.38em;
+  height: 0.38em;
+  border-radius: 50%;
+  background-color: rgba(205, 214, 244, 0.35);
+  transition: transform var(--layout-transition-extra-fast), background-color var(--layout-transition-extra-fast);
+}
+
+.align-dot-btn:hover .align-dot {
+  background-color: rgba(205, 214, 244, 0.75);
+}
+
+.align-dot-btn.is-active .align-dot {
+  background-color: rgb(var(--theme-accent));
+  transform: scale(1.45);
 }

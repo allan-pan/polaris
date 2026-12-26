@@ -2,43 +2,37 @@ import { data } from '../data';
 import { appName } from '../appName';
 
 import { createButton } from '../button';
-import { formWrap, formInline, formHelper, helperTextControl } from '../form';
 
 import { el } from '../../utility/el';
 
 export const renderDataSettings = (parent) => {
-  const statusMessage = formHelper({ text: '' });
+  const statusMessage = el('div', { className: 'settings-status', text: '' });
 
   const exportButton = createButton({
-    text: 'Export data',
-    style: ['line'],
+    text: 'Export',
     onClick: () => {
       data.export();
     }
   });
 
   const copyButton = createButton({
-    text: 'Copy to clipboard',
-    style: ['line'],
+    text: 'Copy JSON',
     onClick: async () => {
       statusMessage.textContent = '';
 
       if (!navigator.clipboard?.writeText) {
-        statusMessage.textContent = 'Could not copy to clipboard. Clipboard API is unavailable.';
+        statusMessage.textContent = 'Clipboard API is unavailable in this browser.';
         return;
       }
 
       try {
         await navigator.clipboard.writeText(JSON.stringify(data.snapshot()));
+        statusMessage.textContent = 'Copied backup JSON to clipboard.';
       } catch (error) {
         statusMessage.textContent = `Could not copy to clipboard. ${error.message}`;
       }
     }
   });
-
-  const exportHelper = helperTextControl([
-    `Download a backup of your ${appName} Tiles and Settings.`
-  ]);
 
   const importInput = el('input', {
     attrs: {
@@ -72,35 +66,37 @@ export const renderDataSettings = (parent) => {
   importInput.style.display = 'none';
 
   const importButton = createButton({
-    text: 'Import data',
-    style: ['line'],
+    text: 'Import file',
     onClick: () => {
       importInput.click();
     }
   });
 
-  const importHelper = helperTextControl([
-    `Replace your current ${appName} Tiles and Settings with a backup file. The page reloads after importing.`
-  ]);
-
   parent.appendChild(
-    el('div', [
-      formWrap([
-        formInline({
-          gap: 'small',
-          equalGap: true,
-          wrap: true,
-          children: [
-            importButton.wrap(),
-            exportButton.wrap(),
-            copyButton.wrap()
-          ]
-        })
+    el('div', { className: 'settings-row' }, [
+      el('div', { className: 'settings-row-meta' }, [
+        el('span', { className: 'settings-row-title', text: 'Backup' }),
+        el('span', { className: 'settings-row-desc', text: `Save or copy your ${appName} data` })
       ]),
-      exportHelper.wrap(),
-      importInput,
-      importHelper.wrap(),
-      statusMessage
+      el('div', { className: 'settings-row-control' }, [
+        exportButton.element,
+        copyButton.element
+      ])
     ])
   );
+
+  parent.appendChild(
+    el('div', { className: 'settings-row' }, [
+      el('div', { className: 'settings-row-meta' }, [
+        el('span', { className: 'settings-row-title', text: 'Restore' }),
+        el('span', { className: 'settings-row-desc', text: 'Replaces current data and reloads' })
+      ]),
+      el('div', { className: 'settings-row-control' }, [
+        importInput,
+        importButton.element
+      ])
+    ])
+  );
+
+  parent.appendChild(statusMessage);
 };

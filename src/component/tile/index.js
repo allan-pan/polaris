@@ -92,8 +92,8 @@ const openTileModal = ({ link, position, isNew, heading, successText, onSave }) 
     heading,
     content: tileForm.element,
     successText,
-    width: state.current.tile.style === 'block' ? 60 : 70,
-    maxHeight: true,
+    width: state.current.tile.style === 'block' ? 56 : 64,
+    draggable: true,
     successAction: () => {
       onSave(tileForm.getDraft());
     }

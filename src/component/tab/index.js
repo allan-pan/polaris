@@ -64,8 +64,17 @@ export const createTab = ({ group = [] } = {}) => {
     return { area: item.area, toggle };
   });
 
+  let pendingFrame = null;
+
   const resizeObserver = new ResizeObserver(() => {
-    renderIndicator();
+    if (pendingFrame !== null) {
+      cancelAnimationFrame(pendingFrame);
+    }
+
+    pendingFrame = requestAnimationFrame(() => {
+      pendingFrame = null;
+      renderIndicator();
+    });
   });
   resizeObserver.observe(navGroup);
 

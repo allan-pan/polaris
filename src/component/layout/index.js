@@ -31,15 +31,29 @@ const renderArea = () => {
 
   document.body.appendChild(layoutElement);
 
+  let pendingFrame = null;
+
   const resize = new ResizeObserver((entries) => {
     const lastEntry = entries[entries.length - 1];
     if (!lastEntry) {
       return;
     }
 
-    state.current.layout.breakpoint = getBreakpoint(lastEntry.contentRect.width);
-    applyCSSClass('layout.breakpoint');
-    resizeListeners.forEach((listener) => listener());
+    const width = lastEntry.contentRect.width;
+    if (pendingFrame !== null) {
+      cancelAnimationFrame(pendingFrame);
+    }
+
+    pendingFrame = requestAnimationFrame(() => {
+      pendingFrame = null;
+      const nextBreakpoint = getBreakpoint(width);
+      const breakpointClass = `is-layout-breakpoint-${nextBreakpoint}`;
+      if (state.current.layout.breakpoint !== nextBreakpoint || !document.documentElement.classList.contains(breakpointClass)) {
+        state.current.layout.breakpoint = nextBreakpoint;
+        applyCSSClass('layout.breakpoint');
+      }
+      resizeListeners.forEach((listener) => listener());
+    });
   });
 
   resize.observe(tileElement);

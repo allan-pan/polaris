@@ -1,5 +1,5 @@
 import { createInput } from './fields';
-import { formGroup, formLabel, formWrap } from './layout';
+import { formLabel, formWrap } from './layout';
 import { createResetButton } from './resetButton';
 
 import { el, setModifierClasses } from '../../utility/el';
@@ -27,6 +27,9 @@ export const hexControl = ({
     srOnly
   });
 
+  const swatch = el('span', { className: 'form-hex-swatch' });
+  swatch.style.backgroundColor = rgbToHex(rgb);
+
   // input fires on every key press, so only apply complete hex codes
   const input = createInput('text', {
     id,
@@ -44,7 +47,9 @@ export const hexControl = ({
     onEvent: () => {
       const trimmed = input.value.trim();
       if (HEX_PATTERN.test(trimmed)) {
-        onChange?.(hexToRgb(trimmed));
+        const nextRgb = hexToRgb(trimmed);
+        swatch.style.backgroundColor = rgbToHex(nextRgb);
+        onChange?.(nextRgb);
       }
     }
   });
@@ -52,23 +57,30 @@ export const hexControl = ({
   const reset = defaultRgb
     ? createResetButton(() => {
         const nextRgb = { ...defaultRgb };
-        input.value = rgbToHex(nextRgb);
+        const hex = rgbToHex(nextRgb);
+        input.value = hex;
+        swatch.style.backgroundColor = hex;
         onChange?.(nextRgb);
       })
     : null;
 
   return {
     wrap: () => {
-      const group = formGroup({
-        block: true,
-        children: reset ? [input, reset.element] : [input]
-      });
+      const field = el('div', { className: 'form-hex-field' }, [
+        swatch,
+        input
+      ]);
 
-      return formWrap([label, group]);
+      const control = reset
+        ? el('div', { className: 'form-hex-control' }, [field, reset.element])
+        : field;
+
+      return formWrap([label, control]);
     },
     setDisabled: (disabled) => {
       label.classList.toggle('disabled', disabled);
       input.disabled = disabled;
+      swatch.classList.toggle('disabled', disabled);
       reset?.setDisabled(disabled);
     }
   };

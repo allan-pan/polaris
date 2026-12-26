@@ -19,7 +19,7 @@ const applyInitialStyles = () => {
   document.documentElement.classList.toggle('is-toolbar-opacity-low', isLowOpacity);
 
   buttons.accent.updateStyle(isLowOpacity ? ['dot', 'link'] : ['dot', 'line']);
-  buttons.edit.updateStyle(isLowOpacity ? ['line', 'link'] : ['line']);
+  buttons.edit.updateStyle(isLowOpacity ? ['link'] : ['line']);
   buttons.setting.updateStyle(isLowOpacity ? ['link'] : ['line']);
   buttons.add.updateStyle(isLowOpacity ? ['link'] : ['line']);
 };

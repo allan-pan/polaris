@@ -34,7 +34,6 @@ const INLINE_JUSTIFY_CLASSES = {
 };
 
 export const formFieldset = (children) => el('fieldset', { className: 'form-fieldset' }, children);
-export const formGrid = (children) => el('div', { className: 'form-grid' }, children);
 export const formIndent = (children) => el('div', { className: 'form-indent' }, children);
 export const formWrap = (children) => el('div', { className: 'form-wrap' }, children);
 

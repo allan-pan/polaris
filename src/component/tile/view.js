@@ -6,19 +6,17 @@ import { rgbToHsl } from '../../utility/convertColor';
 import { cleanString } from '../../utility/cleanString';
 
 export const createTileView = (initialLink, { preview = false } = {}) => {
-  const letterEl = el('div', { className: 'tile-display-visual-letter' });
-  const visualEl = el('div', { className: 'tile-display-visual' }, [letterEl]);
-  const displayEl = el('div', { className: 'tile-display' });
-  const displayWrapEl = el('div', { className: 'tile-display-wrap' }, [displayEl]);
-
-  const bgImageEl = el('div', { className: 'tile-background-image' });
-  const bgWrapEl = el('div', { className: 'tile-background-wrap' }, [bgImageEl]);
+  let letterEl = null;
+  let visualEl = null;
+  let displayEl = null;
+  let displayWrapEl = null;
+  let bgImageEl = null;
+  let bgWrapEl = null;
+  let urlTextEl = null;
+  let urlWrapEl = null;
 
   const linkEl = el('a', { className: 'tile-link' });
   const frontEl = el('div', { className: 'tile-front' }, [linkEl]);
-
-  const urlTextEl = el('span', { className: 'tile-url-text' });
-  const urlWrapEl = el('div', { className: 'tile-url' }, [urlTextEl]);
   const backEl = el('div', { className: 'tile-back' });
 
   const tileEl = el('div', { className: preview ? 'tile tile-preview' : 'tile' }, [frontEl, backEl]);
@@ -34,18 +32,60 @@ export const createTileView = (initialLink, { preview = false } = {}) => {
       linkEl.removeAttribute('target');
     }
 
-    letterEl.textContent = link.display.visual.letter;
-    toggleChild(displayEl, visualEl, cleanString(link.display.visual.letter).length > 0);
-    toggleChild(linkEl, displayWrapEl, Boolean(link.display.visual.show));
+    const showVisualWrap = Boolean(link.display.visual.show);
+    const hasLetter = cleanString(link.display.visual.letter).length > 0;
+    if (showVisualWrap) {
+      if (!displayWrapEl) {
+        displayEl = el('div', { className: 'tile-display' });
+        displayWrapEl = el('div', { className: 'tile-display-wrap' }, [displayEl]);
+      }
+      if (hasLetter) {
+        if (!visualEl) {
+          letterEl = el('div', { className: 'tile-display-visual-letter' });
+          visualEl = el('div', { className: 'tile-display-visual' }, [letterEl]);
+        }
+        letterEl.textContent = link.display.visual.letter;
+        toggleChild(displayEl, visualEl, true);
+      } else if (visualEl) {
+        toggleChild(displayEl, visualEl, false);
+        visualEl = null;
+        letterEl = null;
+      }
+      toggleChild(linkEl, displayWrapEl, true);
+    } else if (displayWrapEl) {
+      toggleChild(linkEl, displayWrapEl, false);
+      displayWrapEl = null;
+      displayEl = null;
+      visualEl = null;
+      letterEl = null;
+    }
 
     const isImageBg = link.background.type === 'image';
-    toggleChild(linkEl, bgWrapEl, isImageBg);
+    if (isImageBg) {
+      if (!bgWrapEl) {
+        bgImageEl = el('div', { className: 'tile-background-image' });
+        bgWrapEl = el('div', { className: 'tile-background-wrap' }, [bgImageEl]);
+      }
+      toggleChild(linkEl, bgWrapEl, true);
+    } else if (bgWrapEl) {
+      toggleChild(linkEl, bgWrapEl, false);
+      bgWrapEl = null;
+      bgImageEl = null;
+    }
 
     if (hasUrl) {
+      if (!urlWrapEl) {
+        urlTextEl = el('span', { className: 'tile-url-text' });
+        urlWrapEl = el('div', { className: 'tile-url' }, [urlTextEl]);
+      }
       urlTextEl.textContent = trimmedUrl.replace(/^https?:\/\//i, '').replace('www.', '').replace(/\/+$/, '');
       urlTextEl.title = trimmedUrl;
+      toggleChild(backEl, urlWrapEl, true);
+    } else if (urlWrapEl) {
+      toggleChild(backEl, urlWrapEl, false);
+      urlWrapEl = null;
+      urlTextEl = null;
     }
-    toggleChild(backEl, urlWrapEl, hasUrl);
 
     state.option.layout.alignment.forEach((alignment) => {
       tileEl.classList.remove(`is-tile-alignment-${alignment}`);

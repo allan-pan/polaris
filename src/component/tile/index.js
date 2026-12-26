@@ -5,13 +5,9 @@ import { layout } from '../layout';
 import { tileDefault } from './default';
 
 import { createButton } from '../button';
-import { createModal } from '../modal';
 import { createTileItem } from './item';
-import { createTileForm } from './form';
 
 import { el } from '../../utility/el';
-
-import Sortable from 'sortablejs';
 
 import './index.css';
 import './empty.css';
@@ -20,6 +16,31 @@ const areaEl = el('div', { className: 'tile-area' });
 const listEl = el('div', { className: 'tile-list' });
 
 let renderedItems = [];
+let sortableInstance = null;
+
+const syncSortable = async (editing) => {
+  if (editing) {
+    if (!sortableInstance) {
+      const { default: Sortable } = await import('sortablejs');
+      if (!state.current.tile.edit || sortableInstance) {
+        return;
+      }
+      sortableInstance = Sortable.create(listEl, {
+        handle: '.tile-control-sort',
+        ghostClass: 'tile-sort-placeholder',
+        animation: 500,
+        easing: 'cubic-bezier(0.8, 0.8, 0.4, 1.4)',
+        filter: '.tile-empty',
+        onEnd: (event) => {
+          moveTile(event.oldIndex, event.newIndex);
+        }
+      });
+    }
+  } else if (sortableInstance) {
+    sortableInstance.destroy();
+    sortableInstance = null;
+  }
+};
 
 const createEmptyState = (onAdd) => {
   const addButton = createButton({
@@ -80,7 +101,12 @@ const removeTile = (index) => {
   tile.render();
 };
 
-const openTileModal = ({ link, position, isNew, heading, successText, onSave }) => {
+const openTileModal = async ({ link, position, isNew, heading, successText, onSave }) => {
+  const [{ createModal }, { createTileForm }] = await Promise.all([
+    import('../modal'),
+    import('./form')
+  ]);
+
   const tileForm = createTileForm({
     link,
     position,
@@ -171,6 +197,7 @@ export const tile = {
       applyCSSState('tile.edit');
       const editing = Boolean(state.current.tile.edit);
       renderedItems.forEach((item) => item.setControlsEnabled(editing));
+      syncSortable(editing);
     },
     toggle: () => {
       state.current.tile.edit = !state.current.tile.edit;
@@ -217,17 +244,6 @@ export const tile = {
     areaEl.appendChild(listEl);
     layout.element.tile.appendChild(areaEl);
     layout.onResize(updateGridSize);
-
-    Sortable.create(listEl, {
-      handle: '.tile-control-sort',
-      ghostClass: 'tile-sort-placeholder',
-      animation: 500,
-      easing: 'cubic-bezier(0.8, 0.8, 0.4, 1.4)',
-      filter: '.tile-empty',
-      onEnd: (event) => {
-        moveTile(event.oldIndex, event.newIndex);
-      }
-    });
 
     tile.render();
     tile.edit.render();

@@ -5,11 +5,7 @@ import { el } from '../../utility/el';
 import { rgbToHsl } from '../../utility/convertColor';
 import { cleanString } from '../../utility/cleanString';
 
-import WebFont from 'webfontloader';
-
 import './index.css';
-
-const FONT_WEIGHTS = '100,100i,200,200i,300,300i,400,400i,500,500i,600,600i,700,700i,800,800i,900,900i';
 
 // catppuccin sapphire
 const ACCENT_RGB = { r: 116, g: 199, b: 236 };
@@ -40,12 +36,24 @@ export const contrastTextHsl = ({ r, g, b }) => {
 
 const loadFont = (key, fallback, cssVar) => {
   const html = document.documentElement;
-  const fontName = cleanString(state.current.theme.font[key].name);
+  const fontConfig = state.current.theme.font[key];
+  const fontName = cleanString(fontConfig.name);
 
   if (fontName) {
-    WebFont.load({
-      google: { families: [`${fontName}:${FONT_WEIGHTS}`] }
+    const encodedName = encodeURIComponent(fontName).replace(/%20/g, '+');
+    const weight = fontConfig.weight || 400;
+    const style = fontConfig.style === 'italic' ? 'i' : '';
+    const link = el('link', {
+      attrs: {
+        rel: 'stylesheet',
+        href: `https://fonts.googleapis.com/css?family=${encodedName}:${weight}${style}&display=swap`
+      }
     });
+    // Google Fonts returns 400 if the requested weight/style axis doesn't exist
+    link.addEventListener('error', () => {
+      link.href = `https://fonts.googleapis.com/css?family=${encodedName}&display=swap`;
+    }, { once: true });
+    document.head.appendChild(link);
     html.style.setProperty(cssVar, `"${fontName}", "${fallback}", sans-serif`);
   } else {
     html.style.removeProperty(cssVar);
@@ -84,14 +92,6 @@ const renderTileAccent = () => {
   document.documentElement.style.setProperty('--tile-accent', `${r}, ${g}, ${b}`);
 };
 
-const renderBackground = () => {
-  const layers = state.option.theme.background.type.map((type) =>
-    el('div', { className: `theme-background-type theme-background-type-${type}` })
-  );
-
-  document.body.appendChild(el('div', { className: 'background' }, layers));
-};
-
 export const theme = {
   onTileAccentChange: (listener) => {
     tileAccentListeners.push(listener);
@@ -105,7 +105,6 @@ export const theme = {
     renderPalette();
     loadFont('display', 'Fjalla One', '--theme-font-display-name');
     loadFont('ui', 'Open Sans', '--theme-font-ui-name');
-    renderBackground();
     renderTileAccent();
     applyCSSVar([
       'theme.font.display.weight',
@@ -133,7 +132,8 @@ export const theme = {
       'theme.tile.color.by'
     ]);
     applyCSSState([
-      'theme.layout.divider.size'
+      'theme.layout.divider.size',
+      'theme.shade.blur'
     ]);
   }
 };

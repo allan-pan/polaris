@@ -106,7 +106,6 @@
 }
 
 .is-tile-hoverscale-show:not(.is-tile-edit) .tile {
-  transform: scale(1);
   transition: transform var(--layout-transition-extra-fast);
 }
 

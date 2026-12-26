@@ -1,7 +1,6 @@
 import { state } from '../state';
 import { applyCSSVar, applyCSSClass } from '../state/css';
 import { data } from '../data';
-import { menu } from '../menu';
 import { tile } from '../tile';
 import { theme } from '../theme';
 
@@ -76,7 +75,8 @@ export const toolbar = {
         iconName: 'settings',
         classList: ['toolbar-item', 'toolbar-item-settings'],
         style: ['line'],
-        onClick: () => {
+        onClick: async () => {
+          const { menu } = await import('../menu');
           menu.toggle();
         }
       })
